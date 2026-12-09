@@ -73,13 +73,14 @@ const App = () => (
                 <Route path="/events/case-interview" element={<CaseInterviewPage />} />
                 <Route path="/case-competition" element={<Navigate to="/events/case-interview" replace />} />
                 <Route path="/events" element={<EventsPage />} />
-                {/* Members-only: ResourcesPage gates itself on is_pma_member */}
+                {/* Public. Partner perks and presidency contact stay member-only inside ResourcesPage. */}
                 <Route path="/resources" element={<ResourcesPage />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
 
-              {/* Retired member-portal pages. Logging in now only unlocks /resources,
-                  so these redirect there. The page components are kept in src/pages
+              {/* Retired member-portal pages. /resources itself is public; logging in
+                  as a member unlocks partner discount codes and presidency contacts
+                  there, so these redirect to it. The page components are kept in src/pages
                   and can be restored by pointing a route back at them. */}
               {["/dashboard", "/jobs", "/members", "/tracker", "/interviews", "/resumes", "/preferences", "/profile"].map((path) => (
                 <Route key={path} path={path} element={<Navigate to="/resources" replace />} />

@@ -1,5 +1,14 @@
 import { supabase } from "@/integrations/supabase/client";
 
+// The feedback form is public, so it carries two cheap bot checks. A filled
+// honeypot field or a submit faster than a person could read the form means the
+// submission is dropped without telling the sender.
+export const MIN_FEEDBACK_FILL_MS = 3000;
+
+export function looksLikeBot({ honeypot, mountedAt }: { honeypot: string; mountedAt: number }) {
+  return honeypot.trim() !== "" || Date.now() - mountedAt < MIN_FEEDBACK_FILL_MS;
+}
+
 export async function submitRating({
   rating,
   message,

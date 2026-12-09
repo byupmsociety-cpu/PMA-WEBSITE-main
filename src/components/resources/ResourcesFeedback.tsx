@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/AuthContext";
-import { submitRating } from "@/lib/feedback";
+import { looksLikeBot, submitRating } from "@/lib/feedback";
 
 const RATINGS = [1, 2, 3, 4, 5];
 const STORAGE_KEY = "pma-resources-feedback-submitted";
@@ -21,11 +21,18 @@ const ResourcesFeedback = () => {
   const { pathname } = useLocation();
   const [rating, setRating] = useState<number | null>(null);
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const mountedAt = useRef(Date.now());
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(alreadySubmitted() ? "sent" : "idle");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!rating) return;
+    if (looksLikeBot({ honeypot, mountedAt: mountedAt.current })) {
+      // Pretend it worked so a bot gets no signal to retry.
+      setStatus("sent");
+      return;
+    }
     setStatus("sending");
     try {
       await submitRating({ rating, message, page: pathname, profileId: profile?.id });
@@ -60,6 +67,20 @@ const ResourcesFeedback = () => {
             <p className="mt-1 text-sm md:text-base text-muted-foreground">
               Rate them from 1 (not helpful) to 5 (very helpful).
             </p>
+
+            {/* Honeypot: hidden from people and screen readers, filled by bots. */}
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="resources-feedback-website">Website</label>
+              <input
+                id="resources-feedback-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
 
             <div role="radiogroup" aria-label="Rating from 1 to 5" className="mt-5 flex flex-wrap gap-2">
               {RATINGS.map((value) => {

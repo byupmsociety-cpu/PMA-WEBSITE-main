@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { PAY_DUES_URL } from "@/lib/membership";
 import AuthModal from "./AuthModal";
 
 interface PaidResourceModalProps {
@@ -111,9 +112,19 @@ const PaidResourceModal = ({ isOpen, onClose, resourceTitle, resourceUrl, isAuth
                     <p className="text-xs text-muted-foreground text-center">
                       Sign in to view premium partner benefits
                     </p>
-                    <Button onClick={() => setAuthModalOpen(true)} className="w-full" size="default">
-                      Sign In to View
-                    </Button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <Button onClick={() => setAuthModalOpen(true)} className="flex-1" size="default">
+                        Sign In to View
+                      </Button>
+                      <Button
+                        onClick={() => window.open(PAY_DUES_URL, "_blank", "noopener,noreferrer")}
+                        variant="outline"
+                        className="flex-1"
+                        size="default"
+                      >
+                        Join PMA
+                      </Button>
+                    </div>
                   </div>
                 ) : !isPmaMember ? (
                   <div className="space-y-3 pt-2">

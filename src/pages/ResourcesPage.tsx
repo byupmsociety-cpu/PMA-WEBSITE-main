@@ -9,13 +9,13 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Badge } from "@/components/ui/badge";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import LockedResourcesView from "@/components/LockedResourcesView";
 import PaidResourceModal from "@/components/PaidResourceModal";
 import PremiumResourceModal from "@/components/PremiumResourceModal";
 import PresidencyConnect from "@/components/PresidencyConnect";
 import ApmPlaybook from "@/components/resources/ApmPlaybook";
 import PracticeInterviews from "@/components/resources/PracticeInterviews";
 import ResourcesFeedback from "@/components/resources/ResourcesFeedback";
+import MemberPerksCallout, { MemberPerksStrip } from "@/components/resources/MemberPerksCallout";
 import { RESOURCE_CATEGORIES, type ResourceIcon } from "@/lib/resources";
 
 interface Resource {
@@ -69,6 +69,10 @@ const FEATURED_RESOURCES = CATEGORIES.flatMap((category) =>
 
 const resourceAnchorId = (title: string) => `resource-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
+// Partner perks (isPaid) and premium resources stay member-only; everything else is public.
+const isLockedFor = (resource: Resource, isPmaMember: boolean) =>
+  !isPmaMember && (!!resource.isPaid || !!resource.isPremium);
+
 const isInAppGuide = (resource: Resource) => {
   const url = resource.url?.trim() ?? "";
   return url === "" || url === "#";
@@ -96,7 +100,7 @@ const getYouTubeId = (urlString: string) => {
 
 type ImageSource = { src: string; kind: "cover" | "video" | "favicon" };
 
-const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => {
+const ResourceImage = ({ resource }: { resource: Resource }) => {
   const [sourceIndex, setSourceIndex] = useState(0);
 
   const sources: ImageSource[] = [];
@@ -113,12 +117,11 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
   }
 
   const current = sources[sourceIndex];
-  const premiumOpacity = resource.isPremium && !isPmaMember ? "opacity-60" : "";
   const handleError = () => setSourceIndex((i) => i + 1);
 
   if (!current) {
     return (
-      <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 text-primary/40 font-bold ${premiumOpacity}`}>
+      <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 text-primary/40 font-bold`}>
         <span className="text-4xl">{resource.title.charAt(0)}</span>
       </div>
     );
@@ -126,7 +129,7 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
 
   if (current.kind === "favicon") {
     return (
-      <div className={`w-full h-full flex items-center justify-center bg-white dark:bg-muted p-6 ${premiumOpacity}`}>
+      <div className={`w-full h-full flex items-center justify-center bg-white dark:bg-muted p-6`}>
         <img src={current.src} alt={resource.title} loading="lazy" className="w-16 h-16 object-contain" onError={handleError} />
       </div>
     );
@@ -138,7 +141,7 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
         src={current.src}
         alt={resource.title}
         loading="lazy"
-        className={`w-full h-full object-cover ${premiumOpacity}`}
+        className="w-full h-full object-cover"
         onError={handleError}
       />
       {current.kind === "video" && (
@@ -152,27 +155,30 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
   );
 };
 
-const ResourceBadges = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => (
-  <>
-    {resource.isPremium && !isPmaMember && (
-      <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-        <Lock className="w-5 h-5 text-white" />
-      </div>
-    )}
-    {resource.isPaid && (
-      <Badge className="absolute top-2 right-2 text-xs px-2 py-0.5">
-        <Star className="w-3 h-3 mr-1 fill-current" />
-        Partner
-      </Badge>
-    )}
-    {resource.isPremium && (
-      <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground hover:bg-accent/80 text-xs px-2 py-0.5">
-        <Crown className="w-3 h-3 mr-1 fill-current" />
-        Premium
-      </Badge>
-    )}
-  </>
-);
+// Badges sit in the image corners so logos stay readable. A locked card swaps the
+// badge icon for a lock instead of dimming or covering the image.
+const ResourceBadges = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => {
+  const isLocked = isLockedFor(resource, isPmaMember);
+  const lockIcon = <Lock className="w-3 h-3 mr-1" aria-hidden="true" />;
+  return (
+    <>
+      {resource.isPaid && (
+        <Badge className="absolute top-2 right-2 text-xs px-2 py-0.5">
+          {isLocked ? lockIcon : <Star className="w-3 h-3 mr-1 fill-current" />}
+          Partner
+          {isLocked && <span className="sr-only">, members only</span>}
+        </Badge>
+      )}
+      {resource.isPremium && (
+        <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground hover:bg-accent/80 text-xs px-2 py-0.5">
+          {isLocked ? lockIcon : <Crown className="w-3 h-3 mr-1 fill-current" />}
+          Premium
+          {isLocked && <span className="sr-only">, members only</span>}
+        </Badge>
+      )}
+    </>
+  );
+};
 
 interface ResourceCardProps {
   resource: Resource;
@@ -184,15 +190,20 @@ interface ResourceCardProps {
 
 const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }: ResourceCardProps) => {
   const isGuide = isInAppGuide(resource);
+  const isLocked = isLockedFor(resource, isPmaMember);
+  // Partner perks always open PaidResourceModal, and locked resources open their
+  // members modal. Render those as real buttons with no partner href, so a
+  // middle-click or "open in new tab" can't skip the modal.
+  const opensModal = isLocked || !!resource.isPaid;
   const ListTag = isGuide ? "ol" : "ul";
 
   return (
     <Card
       id={resourceAnchorId(resource.title)}
-      className={`h-full flex flex-col overflow-hidden bg-card border-border scroll-mt-24 ${resource.isPremium && !isPmaMember ? "ring-1 ring-accent/40" : ""}`}
+      className={`h-full flex flex-col overflow-hidden bg-card border-border scroll-mt-24 ${isLocked ? "ring-1 ring-accent/40" : ""}`}
     >
       <div className="relative w-full aspect-video overflow-hidden bg-muted">
-        <ResourceImage resource={resource} isPmaMember={isPmaMember} />
+        <ResourceImage resource={resource} />
         <ResourceBadges resource={resource} isPmaMember={isPmaMember} />
       </div>
       <CardContent className="flex flex-col flex-1 p-5">
@@ -220,7 +231,27 @@ const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }:
           </div>
         )}
 
-        {!isGuide && (
+        {!isGuide && opensModal && (
+          <Button
+            type="button"
+            className="mt-auto w-full"
+            variant={isLocked ? "outline" : "default"}
+            aria-haspopup="dialog"
+            aria-label={isLocked ? `${resource.title}: members get access` : `Open ${resource.title}`}
+            onClick={() => void onOpen(resource, category.id)}
+          >
+            {isLocked ? (
+              <>
+                <Lock className="w-4 h-4 mr-2" />
+                Members get access
+              </>
+            ) : (
+              "Open"
+            )}
+          </Button>
+        )}
+
+        {!isGuide && !opensModal && (
           <Button asChild className="mt-auto w-full">
             <a
               href={resource.url}
@@ -345,22 +376,6 @@ const ResourcesPage = () => {
     );
   }
 
-  if (!isPmaMember) {
-    return (
-      <LockedResourcesView
-        isLoggedIn={!!user}
-        categories={nonEmptyCategories.map((category) => ({
-          id: category.id,
-          title: category.title,
-          description: category.description,
-          icon: category.icon,
-          color: category.color,
-          resourceCount: category.resources.length,
-        }))}
-      />
-    );
-  }
-
   return (
     <div className="min-h-screen pt-16 md:pt-24 pb-12 md:pb-20 bg-background text-foreground overflow-x-hidden">
       <div className="container max-w-6xl mx-auto px-4 md:px-6 max-w-full">
@@ -391,13 +406,16 @@ const ResourcesPage = () => {
           </div>
         </AnimatedSection>
 
+        {!isPmaMember && <MemberPerksStrip isLoggedIn={!!user} />}
+
         {!selectedCategory && !searchQuery && (
           <ApmPlaybook onSelectCategory={setSelectedCategory} onOpenResource={openResourceByTitle} />
         )}
 
         {!selectedCategory && !searchQuery && <PracticeInterviews />}
 
-        {!selectedCategory && !searchQuery && <PresidencyConnect />}
+        {/* Presidency contact details and booking stay a member perk. */}
+        {!selectedCategory && !searchQuery && (isPmaMember ? <PresidencyConnect /> : <MemberPerksCallout isLoggedIn={!!user} />)}
 
         {/* Most Useful Resources Carousel */}
         {!selectedCategory && !searchQuery && FEATURED_RESOURCES.length > 0 && (
@@ -413,7 +431,7 @@ const ResourcesPage = () => {
                   {FEATURED_RESOURCES.map(({ resource, category }, idx) => (
                     <CarouselItem key={idx} className="pl-2 md:pl-4 basis-4/5 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
                       <Card
-                        className={`h-full bg-card/80 backdrop-blur-sm border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer ${resource.isPremium && !isPmaMember ? 'ring-1 ring-accent/40' : ''}`}
+                        className={`h-full bg-card/80 backdrop-blur-sm border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer ${isLockedFor(resource, isPmaMember) ? 'ring-1 ring-accent/40' : ''}`}
                         onClick={() => openResource(resource, category)}
                       >
                         <CardContent className="p-3">
@@ -427,7 +445,7 @@ const ResourcesPage = () => {
                           </div>
 
                           <div className="w-full aspect-video rounded-md overflow-hidden bg-muted mb-2 relative">
-                            <ResourceImage resource={resource} isPmaMember={isPmaMember} />
+                            <ResourceImage resource={resource} />
                             <ResourceBadges resource={resource} isPmaMember={isPmaMember} />
                           </div>
                           <h3 className="text-sm font-semibold leading-snug mb-1 text-card-foreground line-clamp-2">

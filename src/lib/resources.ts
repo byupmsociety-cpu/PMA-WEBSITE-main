@@ -1,4 +1,6 @@
 // Hardcoded until resources can be edited in Supabase again.
+// The library is public. `isPaid` marks a partner perk (a member discount code):
+// non-members see the card locked and the code stays behind PaidResourceModal.
 
 export type ResourceIcon = "BookOpen" | "Video" | "Briefcase" | "Users" | "Cpu";
 
@@ -61,6 +63,18 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
           "Study how the sample answers are structured instead of memorizing them.",
           "Get the 5th edition. It is a full rewrite of the older versions.",
           "Buy a copy sold by Amazon itself. Counterfeit copies from third party sellers are common.",
+        ],
+      },
+      {
+        title: "Sixth Sense",
+        description:
+          "Daily three-minute reps on real product decisions to build product taste, the instinct Product Sense rounds test.",
+        url: "https://sixth-sense.app/today",
+        imageUrl: "/assets/sixth-sense.jpg",
+        tips: [
+          "Commit to a call and write down why. You get one take a day, and the take you file is final.",
+          "When you have more time, open the weekly deep rep.",
+          "Missed a few days? Catch up in the Archive.",
         ],
       },
       {
