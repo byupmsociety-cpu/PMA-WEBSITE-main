@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Lock, LogIn, LogOut, Shield } from 'lucide-react';
+import { LogIn, LogOut, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { signOutAndReload } from '@/lib/signOut';
@@ -11,8 +11,7 @@ const Navigation = () => {
   const [visible, setVisible] = useState(true);
   const [activeLink, setActiveLink] = useState('/');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, profile, isAdmin, isSuperAdmin, isBlocked, loading: authLoading } = useAuth();
-  const isPmaMember = !!profile?.is_pma_member && !isBlocked;
+  const { user, isAdmin, isSuperAdmin, isBlocked, loading: authLoading } = useAuth();
   const showAdminLink = (isAdmin || isSuperAdmin) && !isBlocked;
 
   // Handle scroll behavior to hide/show navbar (disabled when mobile menu is open)
@@ -39,10 +38,10 @@ const Navigation = () => {
     setMobileMenuOpen(false);
   };
 
-  const links: { name: string; path: string; featured?: boolean; locked?: boolean }[] = [
+  const links: { name: string; path: string; featured?: boolean }[] = [
     { name: 'Home', path: '/' },
     { name: 'Events', path: '/events' },
-    { name: 'Resources', path: '/resources', locked: !authLoading && !isPmaMember },
+    { name: 'Resources', path: '/resources' },
     { name: 'For Students', path: '/students' },
     { name: 'For Companies', path: '/companies' },
     { name: 'Team', path: '/team' },
@@ -95,10 +94,7 @@ const Navigation = () => {
                         ${activeLink === link.path ? 'after:scale-x-100' : ''}`}
                         onClick={() => setActiveLink(link.path)}
                       >
-                        <span className="inline-flex items-center gap-1">
-                          {link.name}
-                          {link.locked && <Lock className="h-3 w-3" aria-label="Members only" />}
-                        </span>
+                        {link.name}
                       </Link>
                     )}
                   </li>
@@ -192,10 +188,7 @@ const Navigation = () => {
                         }`}
                         onClick={() => handleLinkClick(link.path)}
                       >
-                        <span className="inline-flex items-center gap-2">
-                          {link.name}
-                          {link.locked && <Lock className="h-4 w-4" aria-label="Members only" />}
-                        </span>
+                        {link.name}
                       </Link>
                     )}
                   </li>

@@ -2,6 +2,19 @@
 
 Notable changes to the BYU PMA website. Newest first.
 
+## 2026-12-09
+
+### Changed
+- **Resources is public.** Anyone, logged in or not, can browse the full library at `/resources`: the APM Playbook, Practice Interviews, every free resource and the interview guides. The Resources nav link no longer shows a lock.
+- **Partner perks stay member-only.** PMF Labs and Leland+ show a lock and a "Members get access" button for non-members. The discount codes still only appear for verified members in the partner modal.
+- **Presidency contact stays member-only.** Non-members see a "Members get more" card in its place with Member login and Join PMA (Pay Dues), plus the "Already paid?" note for logged-in non-members.
+
+### Added
+- **Sixth Sense** (https://sixth-sense.app/today) in PM Interview Prep: daily three-minute reps on real product decisions to build product taste.
+
+### Removed
+- `LockedResourcesView`, the members-only teaser that used to replace the whole page.
+
 ## 2026-11-13
 
 ### Changed

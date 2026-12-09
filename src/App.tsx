@@ -73,7 +73,7 @@ const App = () => (
                 <Route path="/events/case-interview" element={<CaseInterviewPage />} />
                 <Route path="/case-competition" element={<Navigate to="/events/case-interview" replace />} />
                 <Route path="/events" element={<EventsPage />} />
-                {/* Members-only: ResourcesPage gates itself on is_pma_member */}
+                {/* Public. Partner perks and presidency contact stay member-only inside ResourcesPage. */}
                 <Route path="/resources" element={<ResourcesPage />} />
                 <Route path="*" element={<NotFound />} />
               </Route>

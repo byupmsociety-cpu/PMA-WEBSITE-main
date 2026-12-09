@@ -9,13 +9,13 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Badge } from "@/components/ui/badge";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import LockedResourcesView from "@/components/LockedResourcesView";
 import PaidResourceModal from "@/components/PaidResourceModal";
 import PremiumResourceModal from "@/components/PremiumResourceModal";
 import PresidencyConnect from "@/components/PresidencyConnect";
 import ApmPlaybook from "@/components/resources/ApmPlaybook";
 import PracticeInterviews from "@/components/resources/PracticeInterviews";
 import ResourcesFeedback from "@/components/resources/ResourcesFeedback";
+import MemberPerksCallout from "@/components/resources/MemberPerksCallout";
 import { RESOURCE_CATEGORIES, type ResourceIcon } from "@/lib/resources";
 
 interface Resource {
@@ -69,6 +69,10 @@ const FEATURED_RESOURCES = CATEGORIES.flatMap((category) =>
 
 const resourceAnchorId = (title: string) => `resource-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
+// Partner perks (isPaid) and premium resources stay member-only; everything else is public.
+const isLockedFor = (resource: Resource, isPmaMember: boolean) =>
+  !isPmaMember && (!!resource.isPaid || !!resource.isPremium);
+
 const isInAppGuide = (resource: Resource) => {
   const url = resource.url?.trim() ?? "";
   return url === "" || url === "#";
@@ -113,7 +117,7 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
   }
 
   const current = sources[sourceIndex];
-  const premiumOpacity = resource.isPremium && !isPmaMember ? "opacity-60" : "";
+  const premiumOpacity = isLockedFor(resource, isPmaMember) ? "opacity-60" : "";
   const handleError = () => setSourceIndex((i) => i + 1);
 
   if (!current) {
@@ -154,9 +158,9 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
 
 const ResourceBadges = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => (
   <>
-    {resource.isPremium && !isPmaMember && (
+    {isLockedFor(resource, isPmaMember) && (
       <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-        <Lock className="w-5 h-5 text-white" />
+        <Lock className="w-5 h-5 text-white" aria-label="Members only" />
       </div>
     )}
     {resource.isPaid && (
@@ -184,12 +188,13 @@ interface ResourceCardProps {
 
 const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }: ResourceCardProps) => {
   const isGuide = isInAppGuide(resource);
+  const isLocked = isLockedFor(resource, isPmaMember);
   const ListTag = isGuide ? "ol" : "ul";
 
   return (
     <Card
       id={resourceAnchorId(resource.title)}
-      className={`h-full flex flex-col overflow-hidden bg-card border-border scroll-mt-24 ${resource.isPremium && !isPmaMember ? "ring-1 ring-accent/40" : ""}`}
+      className={`h-full flex flex-col overflow-hidden bg-card border-border scroll-mt-24 ${isLocked ? "ring-1 ring-accent/40" : ""}`}
     >
       <div className="relative w-full aspect-video overflow-hidden bg-muted">
         <ResourceImage resource={resource} isPmaMember={isPmaMember} />
@@ -221,16 +226,25 @@ const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }:
         )}
 
         {!isGuide && (
-          <Button asChild className="mt-auto w-full">
+          <Button asChild className="mt-auto w-full" variant={isLocked ? "outline" : "default"}>
             <a
               href={resource.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${resource.title}`}
+              aria-label={isLocked ? `${resource.title}: members get access` : `Open ${resource.title}`}
               onClick={(e) => void onOpen(resource, category.id, e)}
             >
-              Open
-              <ExternalLink className="w-4 h-4 ml-2" />
+              {isLocked ? (
+                <>
+                  <Lock className="w-4 h-4 mr-2" />
+                  Members get access
+                </>
+              ) : (
+                <>
+                  Open
+                  <ExternalLink className="w-4 h-4 ml-2" />
+                </>
+              )}
             </a>
           </Button>
         )}
@@ -345,22 +359,6 @@ const ResourcesPage = () => {
     );
   }
 
-  if (!isPmaMember) {
-    return (
-      <LockedResourcesView
-        isLoggedIn={!!user}
-        categories={nonEmptyCategories.map((category) => ({
-          id: category.id,
-          title: category.title,
-          description: category.description,
-          icon: category.icon,
-          color: category.color,
-          resourceCount: category.resources.length,
-        }))}
-      />
-    );
-  }
-
   return (
     <div className="min-h-screen pt-16 md:pt-24 pb-12 md:pb-20 bg-background text-foreground overflow-x-hidden">
       <div className="container max-w-6xl mx-auto px-4 md:px-6 max-w-full">
@@ -397,7 +395,8 @@ const ResourcesPage = () => {
 
         {!selectedCategory && !searchQuery && <PracticeInterviews />}
 
-        {!selectedCategory && !searchQuery && <PresidencyConnect />}
+        {/* Presidency contact details and booking stay a member perk. */}
+        {!selectedCategory && !searchQuery && (isPmaMember ? <PresidencyConnect /> : <MemberPerksCallout isLoggedIn={!!user} />)}
 
         {/* Most Useful Resources Carousel */}
         {!selectedCategory && !searchQuery && FEATURED_RESOURCES.length > 0 && (
@@ -413,7 +412,7 @@ const ResourcesPage = () => {
                   {FEATURED_RESOURCES.map(({ resource, category }, idx) => (
                     <CarouselItem key={idx} className="pl-2 md:pl-4 basis-4/5 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
                       <Card
-                        className={`h-full bg-card/80 backdrop-blur-sm border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer ${resource.isPremium && !isPmaMember ? 'ring-1 ring-accent/40' : ''}`}
+                        className={`h-full bg-card/80 backdrop-blur-sm border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer ${isLockedFor(resource, isPmaMember) ? 'ring-1 ring-accent/40' : ''}`}
                         onClick={() => openResource(resource, category)}
                       >
                         <CardContent className="p-3">
