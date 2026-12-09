@@ -120,7 +120,7 @@ const AuthPage = () => {
           <CardDescription>
             {isSignUp
               ? "Join PMA with your BYU email to start your PM journey"
-              : "Sign in to access member resources"}
+              : "Sign in to unlock member perks"}
           </CardDescription>
         </CardHeader>
         <CardContent>

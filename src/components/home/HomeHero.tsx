@@ -32,11 +32,11 @@ const HomeHero = () => {
             </AnimatedSection>
 
             <AnimatedSection animation="fade-in" delay={600}>
-              <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start items-center md:items-start">
+              <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center md:justify-start items-center md:items-start">
                 {user && isPmaMember ? (
                   <Link
                     to="/resources"
-                    className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-bold text-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                    className="inline-flex items-center justify-center whitespace-nowrap px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-bold text-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <svg className="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -48,7 +48,7 @@ const HomeHero = () => {
                     href="https://clubs.byu.edu/link/club/18295873486206095"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-bold text-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                    className="inline-flex items-center justify-center whitespace-nowrap px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-bold text-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <svg className="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path
@@ -61,11 +61,19 @@ const HomeHero = () => {
                     Join BYU PMA
                   </a>
                 )}
+                {!(user && isPmaMember) && (
+                  <Link
+                    to="/resources"
+                    className="inline-flex items-center justify-center whitespace-nowrap px-6 py-3 bg-transparent border border-border rounded-lg text-foreground font-medium hover:bg-white/10 transition-all"
+                  >
+                    Browse Resources
+                  </Link>
+                )}
                 <a
                   href="https://luma.com/calendar/cal-82eg3LzQnk5FD0J"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-transparent border border-border rounded-lg text-foreground font-medium hover:bg-white/10 transition-all"
+                  className="inline-flex items-center justify-center whitespace-nowrap px-6 py-3 bg-transparent border border-border rounded-lg text-foreground font-medium hover:bg-white/10 transition-all"
                 >
                   Subscribe to Calendar
                 </a>

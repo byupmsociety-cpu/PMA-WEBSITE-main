@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { Lock, LogIn, Mail } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
-
-const PAY_DUES_URL = "https://clubs.byu.edu/link/club/18295873486206095";
+import { PAY_DUES_URL } from "@/lib/membership";
 
 interface MemberPerksCalloutProps {
   isLoggedIn: boolean;
@@ -58,6 +57,37 @@ const MemberPerksCallout = ({ isLoggedIn }: MemberPerksCalloutProps) => (
       </div>
     </section>
   </AnimatedSection>
+);
+
+/**
+ * One-line version of the callout for the top of /resources, so non-members on a
+ * phone see the member perks without scrolling past the whole library.
+ */
+export const MemberPerksStrip = ({ isLoggedIn }: MemberPerksCalloutProps) => (
+  <aside
+    aria-label="Member perks"
+    className="max-w-3xl mx-auto mb-10 rounded-lg border border-primary/20 bg-card px-4 py-3 text-sm text-muted-foreground flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center"
+  >
+    <span>
+      <Lock className="inline-block w-4 h-4 mr-1.5 -mt-0.5 align-middle text-primary" aria-hidden="true" />
+      Members also get partner discounts and 1:1 time with the presidency.
+    </span>
+    <span className="inline-flex items-center gap-3">
+      {!isLoggedIn && (
+        <Link to="/auth" className="font-semibold text-primary underline hover:no-underline">
+          Member login
+        </Link>
+      )}
+      <a
+        href={PAY_DUES_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-primary underline hover:no-underline"
+      >
+        Join PMA
+      </a>
+    </span>
+  </aside>
 );
 
 export default MemberPerksCallout;

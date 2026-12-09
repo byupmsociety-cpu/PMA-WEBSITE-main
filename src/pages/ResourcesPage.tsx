@@ -15,7 +15,7 @@ import PresidencyConnect from "@/components/PresidencyConnect";
 import ApmPlaybook from "@/components/resources/ApmPlaybook";
 import PracticeInterviews from "@/components/resources/PracticeInterviews";
 import ResourcesFeedback from "@/components/resources/ResourcesFeedback";
-import MemberPerksCallout from "@/components/resources/MemberPerksCallout";
+import MemberPerksCallout, { MemberPerksStrip } from "@/components/resources/MemberPerksCallout";
 import { RESOURCE_CATEGORIES, type ResourceIcon } from "@/lib/resources";
 
 interface Resource {
@@ -100,7 +100,7 @@ const getYouTubeId = (urlString: string) => {
 
 type ImageSource = { src: string; kind: "cover" | "video" | "favicon" };
 
-const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => {
+const ResourceImage = ({ resource }: { resource: Resource }) => {
   const [sourceIndex, setSourceIndex] = useState(0);
 
   const sources: ImageSource[] = [];
@@ -117,12 +117,11 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
   }
 
   const current = sources[sourceIndex];
-  const premiumOpacity = isLockedFor(resource, isPmaMember) ? "opacity-60" : "";
   const handleError = () => setSourceIndex((i) => i + 1);
 
   if (!current) {
     return (
-      <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 text-primary/40 font-bold ${premiumOpacity}`}>
+      <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 text-primary/40 font-bold`}>
         <span className="text-4xl">{resource.title.charAt(0)}</span>
       </div>
     );
@@ -130,7 +129,7 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
 
   if (current.kind === "favicon") {
     return (
-      <div className={`w-full h-full flex items-center justify-center bg-white dark:bg-muted p-6 ${premiumOpacity}`}>
+      <div className={`w-full h-full flex items-center justify-center bg-white dark:bg-muted p-6`}>
         <img src={current.src} alt={resource.title} loading="lazy" className="w-16 h-16 object-contain" onError={handleError} />
       </div>
     );
@@ -142,7 +141,7 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
         src={current.src}
         alt={resource.title}
         loading="lazy"
-        className={`w-full h-full object-cover ${premiumOpacity}`}
+        className="w-full h-full object-cover"
         onError={handleError}
       />
       {current.kind === "video" && (
@@ -156,27 +155,30 @@ const ResourceImage = ({ resource, isPmaMember }: { resource: Resource; isPmaMem
   );
 };
 
-const ResourceBadges = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => (
-  <>
-    {isLockedFor(resource, isPmaMember) && (
-      <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-        <Lock className="w-5 h-5 text-white" aria-label="Members only" />
-      </div>
-    )}
-    {resource.isPaid && (
-      <Badge className="absolute top-2 right-2 text-xs px-2 py-0.5">
-        <Star className="w-3 h-3 mr-1 fill-current" />
-        Partner
-      </Badge>
-    )}
-    {resource.isPremium && (
-      <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground hover:bg-accent/80 text-xs px-2 py-0.5">
-        <Crown className="w-3 h-3 mr-1 fill-current" />
-        Premium
-      </Badge>
-    )}
-  </>
-);
+// Badges sit in the image corners so logos stay readable. A locked card swaps the
+// badge icon for a lock instead of dimming or covering the image.
+const ResourceBadges = ({ resource, isPmaMember }: { resource: Resource; isPmaMember: boolean }) => {
+  const isLocked = isLockedFor(resource, isPmaMember);
+  const lockIcon = <Lock className="w-3 h-3 mr-1" aria-hidden="true" />;
+  return (
+    <>
+      {resource.isPaid && (
+        <Badge className="absolute top-2 right-2 text-xs px-2 py-0.5">
+          {isLocked ? lockIcon : <Star className="w-3 h-3 mr-1 fill-current" />}
+          Partner
+          {isLocked && <span className="sr-only">, members only</span>}
+        </Badge>
+      )}
+      {resource.isPremium && (
+        <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground hover:bg-accent/80 text-xs px-2 py-0.5">
+          {isLocked ? lockIcon : <Crown className="w-3 h-3 mr-1 fill-current" />}
+          Premium
+          {isLocked && <span className="sr-only">, members only</span>}
+        </Badge>
+      )}
+    </>
+  );
+};
 
 interface ResourceCardProps {
   resource: Resource;
@@ -189,6 +191,10 @@ interface ResourceCardProps {
 const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }: ResourceCardProps) => {
   const isGuide = isInAppGuide(resource);
   const isLocked = isLockedFor(resource, isPmaMember);
+  // Partner perks always open PaidResourceModal, and locked resources open their
+  // members modal. Render those as real buttons with no partner href, so a
+  // middle-click or "open in new tab" can't skip the modal.
+  const opensModal = isLocked || !!resource.isPaid;
   const ListTag = isGuide ? "ol" : "ul";
 
   return (
@@ -197,7 +203,7 @@ const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }:
       className={`h-full flex flex-col overflow-hidden bg-card border-border scroll-mt-24 ${isLocked ? "ring-1 ring-accent/40" : ""}`}
     >
       <div className="relative w-full aspect-video overflow-hidden bg-muted">
-        <ResourceImage resource={resource} isPmaMember={isPmaMember} />
+        <ResourceImage resource={resource} />
         <ResourceBadges resource={resource} isPmaMember={isPmaMember} />
       </div>
       <CardContent className="flex flex-col flex-1 p-5">
@@ -225,26 +231,37 @@ const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }:
           </div>
         )}
 
-        {!isGuide && (
-          <Button asChild className="mt-auto w-full" variant={isLocked ? "outline" : "default"}>
+        {!isGuide && opensModal && (
+          <Button
+            type="button"
+            className="mt-auto w-full"
+            variant={isLocked ? "outline" : "default"}
+            aria-haspopup="dialog"
+            aria-label={isLocked ? `${resource.title}: members get access` : `Open ${resource.title}`}
+            onClick={() => void onOpen(resource, category.id)}
+          >
+            {isLocked ? (
+              <>
+                <Lock className="w-4 h-4 mr-2" />
+                Members get access
+              </>
+            ) : (
+              "Open"
+            )}
+          </Button>
+        )}
+
+        {!isGuide && !opensModal && (
+          <Button asChild className="mt-auto w-full">
             <a
               href={resource.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={isLocked ? `${resource.title}: members get access` : `Open ${resource.title}`}
+              aria-label={`Open ${resource.title}`}
               onClick={(e) => void onOpen(resource, category.id, e)}
             >
-              {isLocked ? (
-                <>
-                  <Lock className="w-4 h-4 mr-2" />
-                  Members get access
-                </>
-              ) : (
-                <>
-                  Open
-                  <ExternalLink className="w-4 h-4 ml-2" />
-                </>
-              )}
+              Open
+              <ExternalLink className="w-4 h-4 ml-2" />
             </a>
           </Button>
         )}
@@ -389,6 +406,8 @@ const ResourcesPage = () => {
           </div>
         </AnimatedSection>
 
+        {!isPmaMember && <MemberPerksStrip isLoggedIn={!!user} />}
+
         {!selectedCategory && !searchQuery && (
           <ApmPlaybook onSelectCategory={setSelectedCategory} onOpenResource={openResourceByTitle} />
         )}
@@ -426,7 +445,7 @@ const ResourcesPage = () => {
                           </div>
 
                           <div className="w-full aspect-video rounded-md overflow-hidden bg-muted mb-2 relative">
-                            <ResourceImage resource={resource} isPmaMember={isPmaMember} />
+                            <ResourceImage resource={resource} />
                             <ResourceBadges resource={resource} isPmaMember={isPmaMember} />
                           </div>
                           <h3 className="text-sm font-semibold leading-snug mb-1 text-card-foreground line-clamp-2">

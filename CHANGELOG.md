@@ -6,11 +6,16 @@ Notable changes to the BYU PMA website. Newest first.
 
 ### Changed
 - **Resources is public.** Anyone, logged in or not, can browse the full library at `/resources`: the APM Playbook, Practice Interviews, every free resource and the interview guides. The Resources nav link no longer shows a lock.
-- **Partner perks stay member-only.** PMF Labs and Leland+ show a lock and a "Members get access" button for non-members. The discount codes still only appear for verified members in the partner modal.
+- **Partner perks stay member-only.** PMF Labs and Leland+ show a lock on their Partner badge and a "Members get access" button for non-members; the logos themselves are no longer dimmed or covered. That button (and the button on any partner or premium card that opens a modal) is a real button with no partner link, so middle-click or "open in new tab" can't skip the modal. The discount codes still only appear for verified members in the partner modal.
+- **Partner modal, logged out** now offers Join PMA next to Sign In to View, going to the same BYU Clubs dues page as the "Members get more" card.
 - **Presidency contact stays member-only.** Non-members see a "Members get more" card in its place with Member login and Join PMA (Pay Dues), plus the "Already paid?" note for logged-in non-members.
+- **Members strip at the top of `/resources`** for non-members: one line under the search naming the member perks, with Member login (logged out only) and Join PMA links, so phones don't have to scroll past the library to find it.
+- **Homepage hero** shows a "Browse Resources" button next to "Join BYU PMA" for logged-out visitors and non-members.
+- **Sign in page** copy now reads "Sign in to unlock member perks".
+- **Resources feedback form** (now public) drops submissions that fill a hidden honeypot field or arrive under 3 seconds after the form loads. The sender still sees the thank-you message.
 
 ### Added
-- **Sixth Sense** (https://sixth-sense.app/today) in PM Interview Prep: daily three-minute reps on real product decisions to build product taste.
+- **Sixth Sense** (https://sixth-sense.app/today) in PM Interview Prep: daily three-minute reps on real product decisions to build product taste. Its card image is a plain wordmark card.
 
 ### Removed
 - `LockedResourcesView`, the members-only teaser that used to replace the whole page.
