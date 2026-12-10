@@ -24,6 +24,11 @@ import { RESOURCE_CATEGORIES } from "@/lib/resources";
 interface ApmPlaybookProps {
   onSelectCategory: (slug: string) => void;
   onOpenResource: (title: string) => void;
+  // Optional: let the page pick the step and case type (search results open them here).
+  activeStep?: string;
+  onStepChange?: (stepId: string) => void;
+  caseType?: string;
+  onCaseTypeChange?: (caseTypeId: string) => void;
 }
 
 const isExternalResource = (title: string) =>
@@ -142,8 +147,15 @@ const RecruitingCalendar = () => (
   </div>
 );
 
-const InterviewDetail = () => {
-  const [caseType, setCaseType] = useState(CASE_TYPES[0].id);
+interface InterviewDetailProps {
+  caseType?: string;
+  onCaseTypeChange?: (caseTypeId: string) => void;
+}
+
+const InterviewDetail = ({ caseType: controlledCaseType, onCaseTypeChange }: InterviewDetailProps) => {
+  const [internalCaseType, setInternalCaseType] = useState(CASE_TYPES[0].id);
+  const caseType = controlledCaseType ?? internalCaseType;
+  const setCaseType = onCaseTypeChange ?? setInternalCaseType;
 
   return (
     <div className="space-y-8">
@@ -187,7 +199,12 @@ const InterviewDetail = () => {
             ))}
           </TabsList>
           {CASE_TYPES.map((type) => (
-            <TabsContent key={type.id} value={type.id} className="mt-3 rounded-md border border-border p-4">
+            <TabsContent
+              key={type.id}
+              value={type.id}
+              data-case-panel={type.id}
+              className="mt-3 rounded-md border border-border p-4 scroll-mt-24"
+            >
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Example</p>
@@ -228,7 +245,7 @@ const InterviewDetail = () => {
   );
 };
 
-const StepDetail = ({ stepId }: { stepId: string }) => {
+const StepDetail = ({ stepId, ...interviewProps }: { stepId: string } & InterviewDetailProps) => {
   switch (stepId) {
     case "resume":
       return <ResumeReframe />;
@@ -237,14 +254,23 @@ const StepDetail = ({ stepId }: { stepId: string }) => {
     case "applications":
       return <RecruitingCalendar />;
     case "interviews":
-      return <InterviewDetail />;
+      return <InterviewDetail {...interviewProps} />;
     default:
       return null;
   }
 };
 
-const ApmPlaybook = ({ onSelectCategory, onOpenResource }: ApmPlaybookProps) => {
-  const [activeStep, setActiveStep] = useState(PLAYBOOK_STEPS[0].id);
+const ApmPlaybook = ({
+  onSelectCategory,
+  onOpenResource,
+  activeStep: controlledStep,
+  onStepChange,
+  caseType,
+  onCaseTypeChange,
+}: ApmPlaybookProps) => {
+  const [internalStep, setInternalStep] = useState(PLAYBOOK_STEPS[0].id);
+  const activeStep = controlledStep ?? internalStep;
+  const setActiveStep = onStepChange ?? setInternalStep;
   const activeIndex = PLAYBOOK_STEPS.findIndex((step) => step.id === activeStep);
 
   const openLink = (link: PlaybookLink) => {
@@ -255,7 +281,7 @@ const ApmPlaybook = ({ onSelectCategory, onOpenResource }: ApmPlaybookProps) => 
 
   return (
     <AnimatedSection animation="fade-in">
-      <section aria-labelledby="apm-playbook-title" className="max-w-6xl mx-auto mb-12">
+      <section id="apm-playbook" aria-labelledby="apm-playbook-title" className="max-w-6xl mx-auto mb-12 scroll-mt-24">
         <div className="rounded-xl border border-border bg-card overflow-hidden">
           <div className="p-5 md:p-8">
             <h2 id="apm-playbook-title" className="text-2xl md:text-3xl font-extrabold text-card-foreground">
@@ -352,7 +378,13 @@ const ApmPlaybook = ({ onSelectCategory, onOpenResource }: ApmPlaybookProps) => 
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Step {step.number} of {PLAYBOOK_STEPS.length}
                     </p>
-                    <h4 className="mt-1 text-lg md:text-xl font-bold text-card-foreground">{step.title}</h4>
+                    <h4
+                      id={`playbook-step-${step.id}`}
+                      tabIndex={-1}
+                      className="mt-1 text-lg md:text-xl font-bold text-card-foreground scroll-mt-24 outline-none"
+                    >
+                      {step.title}
+                    </h4>
                     <p className="mt-2 text-base leading-relaxed text-foreground/90">{step.lede}</p>
 
                     <div className="mt-6 space-y-6">
@@ -363,7 +395,7 @@ const ApmPlaybook = ({ onSelectCategory, onOpenResource }: ApmPlaybookProps) => 
                           ))}
                         </div>
                       )}
-                      <StepDetail stepId={step.id} />
+                      <StepDetail stepId={step.id} caseType={caseType} onCaseTypeChange={onCaseTypeChange} />
                     </div>
 
                     <p className="mt-6 border-l-4 border-primary pl-4 text-base font-semibold text-foreground">
