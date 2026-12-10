@@ -310,3 +310,12 @@ export const VIDEO_LIBRARY: VideoTopic[] = [
     ],
   },
 ];
+
+// What the site shows: course videos (fromCourse) stay hidden, and "Start here" picks go first.
+// Practice Interviews and Resources search both read this list, so hidden videos never surface.
+export const PUBLIC_VIDEO_TOPICS: VideoTopic[] = VIDEO_LIBRARY.map((topic) => ({
+  ...topic,
+  videos: topic.videos
+    .filter((video) => !video.fromCourse)
+    .sort((a, b) => Number(Boolean(b.startHere)) - Number(Boolean(a.startHere))),
+})).filter((topic) => topic.videos.length > 0);

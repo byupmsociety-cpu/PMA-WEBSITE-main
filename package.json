@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "check:search": "esbuild scripts/check-search.ts --bundle --platform=node --format=esm --tsconfig=tsconfig.app.json --log-level=warning --outfile=node_modules/.cache/check-search.mjs && node node_modules/.cache/check-search.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

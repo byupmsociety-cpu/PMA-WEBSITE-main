@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Briefcase, Cpu, ArrowLeft, Search, TrendingUp, Star, BookOpen, Users, Lock, Crown, Video, Play, ExternalLink } from "lucide-react";
+import { Briefcase, Cpu, ArrowLeft, Search, TrendingUp, Star, BookOpen, Users, Lock, Crown, Video, Play, ExternalLink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -15,8 +15,10 @@ import PresidencyConnect from "@/components/PresidencyConnect";
 import ApmPlaybook from "@/components/resources/ApmPlaybook";
 import PracticeInterviews from "@/components/resources/PracticeInterviews";
 import ResourcesFeedback from "@/components/resources/ResourcesFeedback";
+import SearchResults from "@/components/resources/SearchResults";
 import MemberPerksCallout, { MemberPerksStrip } from "@/components/resources/MemberPerksCallout";
 import { RESOURCE_CATEGORIES, type ResourceIcon } from "@/lib/resources";
+import { searchResources } from "@/lib/search";
 
 interface Resource {
   title: string;
@@ -279,6 +281,10 @@ const ResourcesPage = () => {
   const [selectedPaidResource, setSelectedPaidResource] = useState<{ title: string; url: string } | null>(null);
   const [selectedPremiumResource, setSelectedPremiumResource] = useState<{ title: string; url: string } | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
+  // Lifted so search results can open a Practice Interviews tab or a Playbook step.
+  const [practiceTopic, setPracticeTopic] = useState<string | undefined>(undefined);
+  const [playbookStep, setPlaybookStep] = useState<string | undefined>(undefined);
+  const [playbookCaseType, setPlaybookCaseType] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     if (focusedResource) {
@@ -348,17 +354,41 @@ const ResourcesPage = () => {
     }
   };
 
-  const query = searchQuery.toLowerCase();
-  const searchResults = searchQuery
-    ? CATEGORIES.flatMap((category) =>
-        category.resources
-          .filter(
-            (resource) =>
-              resource.title.toLowerCase().includes(query) || resource.description.toLowerCase().includes(query),
-          )
-          .map((resource) => ({ resource, category })),
-      )
-    : [];
+  const trimmedQuery = searchQuery.trim();
+  const isSearching = trimmedQuery.length > 0;
+  const searchResults = useMemo(() => (trimmedQuery ? searchResources(trimmedQuery) : null), [trimmedQuery]);
+
+  const scrollToSection = (id: string) => {
+    // Wait a frame so the tab switch renders before scrolling.
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
+  const findResource = (title: string) => {
+    for (const category of CATEGORIES) {
+      const resource = category.resources.find((r) => r.title === title);
+      if (resource) return { resource, category };
+    }
+    return null;
+  };
+
+  const renderSearchResource = (title: string) => {
+    const match = findResource(title);
+    if (!match) return null;
+    return (
+      <ResourceCard
+        resource={match.resource}
+        category={match.category}
+        isPmaMember={isPmaMember}
+        showCategory
+        onOpen={trackResourceClick}
+      />
+    );
+  };
+
+  const openCategoryFromSearch = (slug: string) => {
+    setSearchQuery("");
+    setSelectedCategory(slug);
+  };
 
   const nonEmptyCategories = CATEGORIES.filter((category) => category.resources.length > 0);
 
@@ -395,12 +425,23 @@ const ResourcesPage = () => {
               <div className="relative w-full max-w-xl mx-auto px-4 md:px-0">
                 <Search className="absolute left-7 md:left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
                 <Input
-                  type="text"
-                  placeholder="Search resources..."
+                  type="search"
+                  placeholder="Search interview prep, videos, resources..."
+                  aria-label="Search resources, practice interview videos and the APM Playbook"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 py-6 text-base w-full max-w-full"
+                  className="pl-10 pr-12 py-6 text-base w-full max-w-full [&::-webkit-search-cancel-button]:hidden"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-6 md:right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -408,17 +449,52 @@ const ResourcesPage = () => {
 
         {!isPmaMember && <MemberPerksStrip isLoggedIn={!!user} />}
 
-        {!selectedCategory && !searchQuery && (
-          <ApmPlaybook onSelectCategory={setSelectedCategory} onOpenResource={openResourceByTitle} />
+        {!selectedCategory && searchResults && (
+          <SearchResults
+            key={trimmedQuery}
+            query={trimmedQuery}
+            results={searchResults}
+            renderResource={renderSearchResource}
+            onSearch={setSearchQuery}
+            onClear={() => setSearchQuery("")}
+            onSelectCategory={openCategoryFromSearch}
+            onOpenTopic={(topic) => {
+              setPracticeTopic(topic.topicSlug);
+              scrollToSection("practice-interviews");
+            }}
+            onOpenPlaybook={(step) => {
+              setPlaybookStep(step.stepId);
+              if (step.caseTypeId) setPlaybookCaseType(step.caseTypeId);
+              scrollToSection("apm-playbook");
+            }}
+          />
         )}
 
-        {!selectedCategory && !searchQuery && <PracticeInterviews />}
+        {/* While searching, Practice Interviews comes first so it's never a dead end. */}
+        {!selectedCategory && isSearching && (
+          <PracticeInterviews activeTopic={practiceTopic} onTopicChange={setPracticeTopic} />
+        )}
+
+        {!selectedCategory && (
+          <ApmPlaybook
+            onSelectCategory={setSelectedCategory}
+            onOpenResource={openResourceByTitle}
+            activeStep={playbookStep}
+            onStepChange={setPlaybookStep}
+            caseType={playbookCaseType}
+            onCaseTypeChange={setPlaybookCaseType}
+          />
+        )}
+
+        {!selectedCategory && !isSearching && (
+          <PracticeInterviews activeTopic={practiceTopic} onTopicChange={setPracticeTopic} />
+        )}
 
         {/* Presidency contact details and booking stay a member perk. */}
-        {!selectedCategory && !searchQuery && (isPmaMember ? <PresidencyConnect /> : <MemberPerksCallout isLoggedIn={!!user} />)}
+        {!selectedCategory && !isSearching && (isPmaMember ? <PresidencyConnect /> : <MemberPerksCallout isLoggedIn={!!user} />)}
 
         {/* Most Useful Resources Carousel */}
-        {!selectedCategory && !searchQuery && FEATURED_RESOURCES.length > 0 && (
+        {!selectedCategory && !isSearching && FEATURED_RESOURCES.length > 0 && (
           <AnimatedSection animation="fade-in">
             <div className="max-w-6xl mx-auto mb-12">
               <div className="flex items-center gap-2 mb-4">
@@ -505,32 +581,7 @@ const ResourcesPage = () => {
               </AnimatedSection>
             )}
           </div>
-        ) : searchQuery && searchResults.length > 0 ? (
-          // Search Results View
-          <div className="max-w-6xl mx-auto">
-            <p className="text-sm text-muted-foreground mb-6">
-              Found {searchResults.length} result{searchResults.length !== 1 ? "s" : ""}
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {searchResults.map(({ resource, category }, idx) => (
-                <AnimatedSection key={`${category.id}-${resource.title}`} animation="slide-up" delay={idx * 50} className="h-full">
-                  <ResourceCard
-                    resource={resource}
-                    category={category}
-                    isPmaMember={isPmaMember}
-                    showCategory
-                    onOpen={trackResourceClick}
-                  />
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
-        ) : searchQuery ? (
-          // No Results
-          <div className="max-w-6xl mx-auto text-center py-12">
-            <p className="text-muted-foreground">No resources found matching "{searchQuery}"</p>
-          </div>
-        ) : (
+        ) : isSearching ? null : (
           // Category Grid View
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {nonEmptyCategories.map((category, idx) => (

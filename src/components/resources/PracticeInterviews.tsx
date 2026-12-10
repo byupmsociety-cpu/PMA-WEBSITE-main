@@ -1,53 +1,16 @@
 import { useState } from "react";
 import AnimatedSection from "@/components/AnimatedSection";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { VIDEO_LIBRARY, type InterviewGuide, type LibraryVideo } from "@/lib/videoLibrary";
+import VideoTile from "@/components/resources/VideoTile";
+import { PUBLIC_VIDEO_TOPICS, type InterviewGuide } from "@/lib/videoLibrary";
 
 // Course videos are unlisted; hidden until we decide to share them with members.
-const TOPICS = VIDEO_LIBRARY.map((topic) => ({
-  ...topic,
-  videos: topic.videos
-    .filter((video) => !video.fromCourse)
-    .sort((a, b) => Number(Boolean(b.startHere)) - Number(Boolean(a.startHere))),
-})).filter((topic) => topic.videos.length > 0);
+const TOPICS = PUBLIC_VIDEO_TOPICS;
 
 const DEFAULT_TOPIC = TOPICS.find((topic) => topic.slug === "product-sense")?.slug ?? TOPICS[0]?.slug ?? "";
 
 const SubHeading = ({ children }: { children: React.ReactNode }) => (
   <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{children}</h4>
-);
-
-const VideoTile = ({ video }: { video: LibraryVideo }) => (
-  <a
-    href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`${video.title}, ${video.minutes} min${video.startHere ? ", start here" : ""} (opens YouTube in a new tab)`}
-    className={`group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-      video.startHere ? "border-primary/40" : "border-border"
-    }`}
-  >
-    <div className="relative aspect-video w-full overflow-hidden bg-muted">
-      <img
-        src={`https://i.ytimg.com/vi/${video.youtubeId}/mqdefault.jpg`}
-        alt=""
-        loading="lazy"
-        className="h-full w-full object-cover"
-      />
-      {video.startHere && (
-        <Badge className="absolute left-2 top-2 px-2 py-0.5 text-[11px] font-semibold">Start here</Badge>
-      )}
-      <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-xs font-medium text-white">
-        {video.minutes} min
-      </span>
-    </div>
-    <div className="flex flex-1 flex-col p-3">
-      <h5 className="line-clamp-2 text-sm font-semibold leading-snug text-card-foreground transition-colors group-hover:text-primary">
-        {video.title}
-      </h5>
-    </div>
-  </a>
 );
 
 const GuideList = ({ title, items, ordered }: { title: string; items: string[]; ordered?: boolean }) => {
@@ -93,8 +56,16 @@ const Guide = ({ guide }: { guide: InterviewGuide }) => (
   </div>
 );
 
-const PracticeInterviews = () => {
-  const [selected, setSelected] = useState(DEFAULT_TOPIC);
+interface PracticeInterviewsProps {
+  // Optional: let the page pick the tab (search results open a topic here).
+  activeTopic?: string;
+  onTopicChange?: (slug: string) => void;
+}
+
+const PracticeInterviews = ({ activeTopic, onTopicChange }: PracticeInterviewsProps) => {
+  const [internalTopic, setInternalTopic] = useState(DEFAULT_TOPIC);
+  const selected = activeTopic ?? internalTopic;
+  const setSelected = onTopicChange ?? setInternalTopic;
 
   if (TOPICS.length === 0) return null;
 

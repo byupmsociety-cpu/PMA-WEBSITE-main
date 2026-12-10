@@ -5,6 +5,7 @@ Notable changes to the BYU PMA website. Newest first.
 ## 2026-12-09
 
 ### Changed
+- **Resources search finds interview prep.** Search now covers resource titles, descriptions, tips and categories, the public Practice Interviews videos and interview guides (never the hidden course videos), and the APM Playbook steps and case question types. Every word has to match somewhere, matching ignores case, handles simple word endings ("metric"/"metrics") and one-letter typos ("behavorial"), and a small synonym list maps student words to library words (case to product sense and strategy, behavioral to leadership/STAR/tell me about yourself, mock to practice interview, metrics to analytical and execution, networking to coffee chats and community). Results are grouped into Resources, Videos and APM Playbook; videos show the six most relevant, shortest first, with "Show all". Guide and Playbook results open the right tab. Practice Interviews and the Playbook stay on the page while searching, and a search with no results shows interview round and category chips plus Clear search instead of a dead end. Search approach adapted from case competition PR #8 by Parker Morris, with the no-dead-end idea from PR #6 by Team Dawson. Check it with `npm run check:search`.
 - **Resources is public.** Anyone, logged in or not, can browse the full library at `/resources`: the APM Playbook, Practice Interviews, every free resource and the interview guides. The Resources nav link no longer shows a lock.
 - **Partner perks stay member-only.** PMF Labs and Leland+ show a lock on their Partner badge and a "Members get access" button for non-members; the logos themselves are no longer dimmed or covered. That button (and the button on any partner or premium card that opens a modal) is a real button with no partner link, so middle-click or "open in new tab" can't skip the modal. The discount codes still only appear for verified members in the partner modal.
 - **Partner modal, logged out** now offers Join PMA next to Sign In to View, going to the same BYU Clubs dues page as the "Members get more" card.
@@ -18,6 +19,7 @@ Notable changes to the BYU PMA website. Newest first.
 - **Sixth Sense** (https://sixth-sense.app/today) in PM Interview Prep: daily three-minute reps on real product decisions to build product taste. Its card image is a plain wordmark card.
 
 ### Removed
+- **Homepage banner** for the Nov 11 case interview night. The `/events/case-interview` page stays, linked from Events.
 - `LockedResourcesView`, the members-only teaser that used to replace the whole page.
 
 ## 2026-11-13
