@@ -1,8 +1,8 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Briefcase, Cpu, ArrowLeft, Search, TrendingUp, Star, BookOpen, Users, Lock, Crown, Video, Play, ExternalLink, X } from "lucide-react";
+import { Briefcase, Cpu, ArrowLeft, ArrowDown, ArrowRight, Search, TrendingUp, Star, BookOpen, Users, Lock, Crown, Video, Play, ExternalLink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -272,20 +272,101 @@ const ResourceCard = ({ resource, category, isPmaMember, showCategory, onOpen }:
   );
 };
 
+// Compact row for search results: title, one line of description and the same
+// open/lock behavior as the full card (locked and partner items open their modal
+// from a real button, never a link to the partner URL).
+const ResourceRow = ({
+  resource,
+  category,
+  isPmaMember,
+  onOpen,
+  onOpenGuide,
+}: Omit<ResourceCardProps, "showCategory"> & { onOpenGuide: () => void }) => {
+  const isGuide = isInAppGuide(resource);
+  const isLocked = isLockedFor(resource, isPmaMember);
+  const opensModal = isLocked || !!resource.isPaid;
+
+  return (
+    <div className="flex items-center gap-3 p-3 sm:p-4">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h3 className="text-sm sm:text-base font-semibold leading-snug text-card-foreground">{resource.title}</h3>
+          {resource.isPaid && (
+            <Badge variant="secondary" className="px-1.5 py-0 text-[11px]">
+              {isLocked ? <Lock className="w-3 h-3 mr-1" aria-hidden="true" /> : <Star className="w-3 h-3 mr-1 fill-current" />}
+              Partner
+              {isLocked && <span className="sr-only">, members only</span>}
+            </Badge>
+          )}
+          <span className="text-xs text-muted-foreground">{category.title}</span>
+        </div>
+        <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">{resource.description}</p>
+      </div>
+
+      {isGuide ? (
+        <Button type="button" size="sm" variant="outline" className="shrink-0" aria-label={`Read ${resource.title}`} onClick={onOpenGuide}>
+          Read
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Button>
+      ) : opensModal ? (
+        <Button
+          type="button"
+          size="sm"
+          className="shrink-0"
+          variant={isLocked ? "outline" : "default"}
+          aria-haspopup="dialog"
+          aria-label={isLocked ? `${resource.title}: members get access` : `Open ${resource.title}`}
+          onClick={() => void onOpen(resource, category.id)}
+        >
+          {isLocked ? (
+            <>
+              <Lock className="w-4 h-4" aria-hidden="true" />
+              Members
+            </>
+          ) : (
+            "Open"
+          )}
+        </Button>
+      ) : (
+        <Button asChild size="sm" className="shrink-0">
+          <a
+            href={resource.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${resource.title}`}
+            onClick={(e) => void onOpen(resource, category.id, e)}
+          >
+            Open
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </Button>
+      )}
+    </div>
+  );
+};
+
 const ResourcesPage = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  // The search lives in the URL (?q=) so a search can be shared or reloaded.
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") ?? "");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [focusedResource, setFocusedResource] = useState<string | null>(null);
   const { user, profile, isBlocked, loading: authLoading } = useAuth();
   const isPmaMember = !!profile?.is_pma_member && !isBlocked;
   const [selectedPaidResource, setSelectedPaidResource] = useState<{ title: string; url: string } | null>(null);
   const [selectedPremiumResource, setSelectedPremiumResource] = useState<{ title: string; url: string } | null>(null);
-  const [searchParams, setSearchParams] = useSearchParams();
   // Lifted so search results can open a Practice Interviews tab or a Playbook step.
   const [practiceTopic, setPracticeTopic] = useState<string | undefined>(undefined);
   const [playbookStep, setPlaybookStep] = useState<string | undefined>(undefined);
   const [playbookCaseType, setPlaybookCaseType] = useState<string | undefined>(undefined);
+  // While a search has results, Practice Interviews and the Playbook collapse to one link.
+  const [browseOpen, setBrowseOpen] = useState(false);
+  // An element to scroll to and focus once the next render lands (a tab, step or case card).
+  const [pendingFocus, setPendingFocus] = useState<string | null>(null);
+  const [liveMessage, setLiveMessage] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
+  // Scroll to the top only when the category view changes, never while typing.
   useEffect(() => {
     if (focusedResource) {
       document.getElementById(resourceAnchorId(focusedResource))?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -294,7 +375,32 @@ const ResourcesPage = () => {
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    if (!pendingFocus) return;
+    // A newly selected tab panel can mount a frame or two after the state change, so
+    // look for the target for a few frames before giving up.
+    let frame = 0;
+    let handle = 0;
+    const tryFocus = () => {
+      const target = pendingFocus.startsWith("[")
+        ? document.querySelector<HTMLElement>(pendingFocus)
+        : document.getElementById(pendingFocus);
+      if (target) {
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.focus({ preventScroll: true });
+        setPendingFocus(null);
+      } else if (frame++ < 20) {
+        handle = requestAnimationFrame(tryFocus);
+      } else {
+        setPendingFocus(null);
+      }
+    };
+    tryFocus();
+    return () => cancelAnimationFrame(handle);
+  }, [pendingFocus]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -308,7 +414,14 @@ const ResourcesPage = () => {
     if (matchedResource?.isPaid) {
       setSelectedPaidResource({ title: matchedResource.title, url: matchedResource.url });
     }
-    setSearchParams({});
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("resource");
+        return next;
+      },
+      { replace: true },
+    );
   }, [searchParams, setSearchParams]);
 
   const trackResourceClick = async (resource: Resource, categoryId: string, e?: React.MouseEvent) => {
@@ -336,6 +449,7 @@ const ResourcesPage = () => {
     } else if (resource.isPremium && !isPmaMember) {
       setSelectedPremiumResource({ title: resource.title, url: resource.url });
     } else if (isInAppGuide(resource)) {
+      setSearchQuery("");
       setFocusedResource(resource.title);
       setSelectedCategory(category.id);
     } else {
@@ -357,10 +471,49 @@ const ResourcesPage = () => {
   const trimmedQuery = searchQuery.trim();
   const isSearching = trimmedQuery.length > 0;
   const searchResults = useMemo(() => (trimmedQuery ? searchResources(trimmedQuery) : null), [trimmedQuery]);
+  const hasResults = !!searchResults && searchResults.total > 0;
 
-  const scrollToSection = (id: string) => {
-    // Wait a frame so the tab switch renders before scrolling.
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  // Keep ?q= in step with the box. Replace, not push, so typing doesn't fill the history.
+  useEffect(() => {
+    if ((searchParams.get("q") ?? "") === trimmedQuery) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (trimmedQuery) next.set("q", trimmedQuery);
+        else next.delete("q");
+        return next;
+      },
+      { replace: true },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trimmedQuery]);
+
+  // A new search collapses Practice Interviews and the Playbook again.
+  useEffect(() => {
+    setBrowseOpen(false);
+  }, [trimmedQuery]);
+
+  // One persistent live region announces the count, after typing settles.
+  useEffect(() => {
+    const message = !searchResults
+      ? ""
+      : searchResults.total === 0
+        ? `No results for ${trimmedQuery}`
+        : `${searchResults.total} result${searchResults.total !== 1 ? "s" : ""} for ${trimmedQuery}`;
+    const timer = window.setTimeout(() => setLiveMessage(message), 400);
+    return () => window.clearTimeout(timer);
+  }, [searchResults, trimmedQuery]);
+
+  const focusSearch = () => requestAnimationFrame(() => searchInputRef.current?.focus());
+
+  const clearSearch = () => {
+    setSearchQuery("");
+    focusSearch();
+  };
+
+  const runSearch = (term: string) => {
+    setSearchQuery(term);
+    focusSearch();
   };
 
   const findResource = (title: string) => {
@@ -375,12 +528,15 @@ const ResourcesPage = () => {
     const match = findResource(title);
     if (!match) return null;
     return (
-      <ResourceCard
+      <ResourceRow
         resource={match.resource}
         category={match.category}
         isPmaMember={isPmaMember}
-        showCategory
         onOpen={trackResourceClick}
+        onOpenGuide={() => {
+          setSearchQuery("");
+          openResource(match.resource, match.category);
+        }}
       />
     );
   };
@@ -425,17 +581,24 @@ const ResourcesPage = () => {
               <div className="relative w-full max-w-xl mx-auto px-4 md:px-0">
                 <Search className="absolute left-7 md:left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
                 <Input
+                  ref={searchInputRef}
                   type="search"
                   placeholder="Search interview prep, videos, resources..."
                   aria-label="Search resources, practice interview videos and the APM Playbook"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape" && searchQuery) {
+                      e.preventDefault();
+                      clearSearch();
+                    }
+                  }}
                   className="pl-10 pr-12 py-6 text-base w-full max-w-full [&::-webkit-search-cancel-button]:hidden"
                 />
                 {searchQuery && (
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={clearSearch}
                     aria-label="Clear search"
                     className="absolute right-6 md:right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -449,35 +612,59 @@ const ResourcesPage = () => {
 
         {!isPmaMember && <MemberPerksStrip isLoggedIn={!!user} />}
 
+        <p className="sr-only" role="status" aria-live="polite">
+          {liveMessage}
+        </p>
+
         {!selectedCategory && searchResults && (
           <SearchResults
             key={trimmedQuery}
             query={trimmedQuery}
             results={searchResults}
             renderResource={renderSearchResource}
-            onSearch={setSearchQuery}
-            onClear={() => setSearchQuery("")}
+            onSearch={runSearch}
+            onClear={clearSearch}
             onSelectCategory={openCategoryFromSearch}
             onOpenTopic={(topic) => {
               setPracticeTopic(topic.topicSlug);
-              scrollToSection("practice-interviews");
+              setBrowseOpen(true);
+              setPendingFocus(`practice-topic-${topic.topicSlug}`);
             }}
             onOpenPlaybook={(step) => {
               setPlaybookStep(step.stepId);
               if (step.caseTypeId) setPlaybookCaseType(step.caseTypeId);
-              scrollToSection("apm-playbook");
+              setBrowseOpen(true);
+              setPendingFocus(step.caseTypeId ? `[data-case-panel="${step.caseTypeId}"]` : `playbook-step-${step.stepId}`);
             }}
           />
         )}
 
+        {/* While a search has results, the full sections collapse to one link so results stay the focus. */}
+        {!selectedCategory && hasResults && !browseOpen && (
+          <div className="max-w-6xl mx-auto mb-12 border-t border-border pt-6">
+            <Button
+              type="button"
+              variant="outline"
+              className="h-auto w-full justify-between whitespace-normal py-3 text-left sm:w-auto"
+              onClick={() => {
+                setBrowseOpen(true);
+                setPendingFocus("practice-interviews-title");
+              }}
+            >
+              Browse all Practice Interviews and the APM Playbook
+              <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Button>
+          </div>
+        )}
+
         {/* While searching, Practice Interviews comes first so it's never a dead end. */}
-        {!selectedCategory && isSearching && (
+        {!selectedCategory && isSearching && (!hasResults || browseOpen) && (
           <PracticeInterviews activeTopic={practiceTopic} onTopicChange={setPracticeTopic} />
         )}
 
-        {!selectedCategory && (
+        {!selectedCategory && (!isSearching || !hasResults || browseOpen) && (
           <ApmPlaybook
-            onSelectCategory={setSelectedCategory}
+            onSelectCategory={openCategoryFromSearch}
             onOpenResource={openResourceByTitle}
             activeStep={playbookStep}
             onStepChange={setPlaybookStep}

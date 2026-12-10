@@ -199,7 +199,12 @@ const InterviewDetail = ({ caseType: controlledCaseType, onCaseTypeChange }: Int
             ))}
           </TabsList>
           {CASE_TYPES.map((type) => (
-            <TabsContent key={type.id} value={type.id} className="mt-3 rounded-md border border-border p-4">
+            <TabsContent
+              key={type.id}
+              value={type.id}
+              data-case-panel={type.id}
+              className="mt-3 rounded-md border border-border p-4 scroll-mt-24"
+            >
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Example</p>
@@ -373,7 +378,13 @@ const ApmPlaybook = ({
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Step {step.number} of {PLAYBOOK_STEPS.length}
                     </p>
-                    <h4 className="mt-1 text-lg md:text-xl font-bold text-card-foreground">{step.title}</h4>
+                    <h4
+                      id={`playbook-step-${step.id}`}
+                      tabIndex={-1}
+                      className="mt-1 text-lg md:text-xl font-bold text-card-foreground scroll-mt-24 outline-none"
+                    >
+                      {step.title}
+                    </h4>
                     <p className="mt-2 text-base leading-relaxed text-foreground/90">{step.lede}</p>
 
                     <div className="mt-6 space-y-6">

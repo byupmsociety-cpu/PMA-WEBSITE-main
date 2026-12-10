@@ -101,7 +101,13 @@ const PracticeInterviews = ({ activeTopic, onTopicChange }: PracticeInterviewsPr
 
             {TOPICS.map((topic) => (
               <TabsContent key={topic.slug} value={topic.slug} className="mt-6 rounded-lg border border-border p-4 md:p-6">
-                <h3 className="text-lg md:text-xl font-bold text-card-foreground">{topic.title}</h3>
+                <h3
+                  id={`practice-topic-${topic.slug}`}
+                  tabIndex={-1}
+                  className="text-lg md:text-xl font-bold text-card-foreground scroll-mt-24 outline-none"
+                >
+                  {topic.title}
+                </h3>
                 <p className="mt-1 text-base leading-relaxed text-foreground/90">{topic.description}</p>
 
                 {topic.guide && <Guide guide={topic.guide} />}

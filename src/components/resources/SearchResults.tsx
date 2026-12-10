@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import VideoTile from "@/components/resources/VideoTile";
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
-import { SUGGESTED_SEARCHES, type GroupedResults, type SearchDoc } from "@/lib/search";
+import { SUGGESTED_SEARCHES, type GroupedResults, type ResultGroup, type SearchDoc } from "@/lib/search";
 
 const VIDEO_LIMIT = 6;
 
@@ -22,9 +22,9 @@ interface SearchResultsProps {
 }
 
 const GroupHeading = ({ id, title, count }: { id: string; title: string; count: number }) => (
-  <h2 id={id} className="flex items-baseline gap-2 text-lg font-bold text-foreground mb-4">
+  <h2 id={id} tabIndex={-1} className="flex items-baseline gap-2 text-lg font-bold text-foreground mb-4 scroll-mt-24 outline-none">
     {title}
-    <span className="text-sm font-normal text-muted-foreground">{count}</span>
+    {count > 0 && <span className="text-sm font-normal text-muted-foreground">{count}</span>}
   </h2>
 );
 
@@ -34,7 +34,7 @@ const Suggestions = ({
 }: Pick<SearchResultsProps, "onSearch" | "onSelectCategory">) => (
   <div className="space-y-4">
     <div>
-      <p className="text-sm font-semibold text-foreground mb-2">Interview rounds</p>
+      <p className="text-sm font-semibold text-foreground mb-2">Popular searches</p>
       <div className="flex flex-wrap gap-2">
         {SUGGESTED_SEARCHES.map((term) => (
           <Button key={term} type="button" variant="outline" size="sm" className="rounded-full" onClick={() => onSearch(term)}>
@@ -76,8 +76,18 @@ const SearchResults = ({
 }: SearchResultsProps) => {
   // Keyed by query in the parent, so "show all" resets for each new search.
   const [showAllVideos, setShowAllVideos] = useState(false);
-  const { resources, topics, videos, playbook, total } = results;
+  const { resources, topics, videos, playbook, total, order, mode, correctedQuery } = results;
   const shownVideos = showAllVideos ? videos : videos.slice(0, VIDEO_LIMIT);
+
+  const toggleVideos = () => {
+    if (showAllVideos) {
+      // Collapsing removes rows above the button, so bring the group heading back into view.
+      requestAnimationFrame(() =>
+        document.getElementById("search-practice-title")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    }
+    setShowAllVideos((value) => !value);
+  };
 
   const clearButton = (
     <Button type="button" variant="ghost" size="sm" onClick={onClear}>
@@ -95,7 +105,7 @@ const SearchResults = ({
               Nothing matched "{query}"
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Try a topic below, or scroll down to Practice Interviews.
+              Try a search below, or scroll down to Practice Interviews.
             </p>
           </div>
           {clearButton}
@@ -105,34 +115,25 @@ const SearchResults = ({
     );
   }
 
-  return (
-    <div className="max-w-6xl mx-auto mb-12 space-y-10">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground" role="status">
-          {total} result{total !== 1 ? "s" : ""} for "{query}"
-        </p>
-        {clearButton}
-      </div>
-
-      {resources.length > 0 && (
-        <section aria-labelledby="search-resources-title">
+  const groups: Record<ResultGroup, React.ReactNode> = {
+    resources:
+      resources.length > 0 ? (
+        <section key="resources" aria-labelledby="search-resources-title">
           <GroupHeading id="search-resources-title" title="Resources" count={resources.length} />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <ul className="divide-y divide-border rounded-lg border border-border bg-card">
             {resources.map((doc) => (
-              <div key={doc.id} className="h-full">
-                {renderResource(doc.title)}
-              </div>
+              <li key={doc.id}>{renderResource(doc.title)}</li>
             ))}
-          </div>
+          </ul>
         </section>
-      )}
-
-      {(topics.length > 0 || videos.length > 0) && (
-        <section aria-labelledby="search-videos-title">
-          <GroupHeading id="search-videos-title" title="Videos" count={videos.length} />
+      ) : null,
+    practice:
+      topics.length > 0 || videos.length > 0 ? (
+        <section key="practice" aria-labelledby="search-practice-title">
+          <GroupHeading id="search-practice-title" title="Practice Interviews" count={topics.length + videos.length} />
           {topics.length > 0 && (
             <div className="mb-5">
-              <p className="text-sm font-semibold text-foreground mb-2">Interview guides in Practice Interviews</p>
+              <p className="text-sm font-semibold text-foreground mb-2">Interview topics</p>
               <div className="flex flex-wrap gap-2">
                 {topics.map((topic) => (
                   <Button
@@ -143,7 +144,7 @@ const SearchResults = ({
                     className="rounded-full"
                     onClick={() => onOpenTopic(topic)}
                   >
-                    {topic.title} guide
+                    {topic.title} {topic.hasGuide ? "guide" : "videos"}
                     <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                 ))}
@@ -158,23 +159,17 @@ const SearchResults = ({
                 ))}
               </div>
               {videos.length > VIDEO_LIMIT && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="mt-4"
-                  aria-expanded={showAllVideos}
-                  onClick={() => setShowAllVideos((value) => !value)}
-                >
+                <Button type="button" variant="outline" className="mt-4" aria-expanded={showAllVideos} onClick={toggleVideos}>
                   {showAllVideos ? "Show fewer videos" : `Show all ${videos.length} videos`}
                 </Button>
               )}
             </>
           )}
         </section>
-      )}
-
-      {playbook.length > 0 && (
-        <section aria-labelledby="search-playbook-title">
+      ) : null,
+    playbook:
+      playbook.length > 0 ? (
+        <section key="playbook" aria-labelledby="search-playbook-title">
           <GroupHeading id="search-playbook-title" title="APM Playbook" count={playbook.length} />
           <ul className="grid gap-3 md:grid-cols-2">
             {playbook.map((step) => (
@@ -195,7 +190,27 @@ const SearchResults = ({
             ))}
           </ul>
         </section>
-      )}
+      ) : null,
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto mb-10 space-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 text-sm text-muted-foreground">
+          <p className="break-words">
+            {total} result{total !== 1 ? "s" : ""} for "{query}"
+          </p>
+          {correctedQuery && (
+            <p className="mt-0.5 break-words">
+              Showing results for <span className="font-semibold text-foreground">{correctedQuery}</span>
+            </p>
+          )}
+          {mode === "partial" && <p className="mt-0.5">Few results matched every word, so close matches are included.</p>}
+        </div>
+        {clearButton}
+      </div>
+
+      {order.map((group) => groups[group])}
     </div>
   );
 };

@@ -58,6 +58,65 @@ check(`"zzqx" -> 0 results`, searchResources("zzqx").total === 0);
 check(`"the" -> 0 results`, searchResources("the").total === 0);
 check(`odd input does not crash`, ["constructor", "__proto__", "🙂", "a/b", "x".repeat(3000)].every((q) => searchResources(q).total >= 0));
 
+// Review fixes (PR #86).
+const allDocs = (query: string) => {
+  const r = searchResources(query);
+  return [...r.resources, ...r.topics, ...r.videos, ...r.playbook];
+};
+
+const notion = searchResources("notion");
+check(
+  `"notion" -> no junk (${notion.total} results)`,
+  notion.total === 0 || (notion.playbook.length === 0 && notion.topics.length === 0),
+);
+check(`"apple" is not corrected to "apply" (${searchResources("apple").correctedQuery ?? "no correction"})`, searchResources("apple").correctedQuery === null);
+check(`"final round" -> Interview Basics`, searchResources("final round").topics.some((doc) => doc.title === "Interview Basics"));
+const northStar = searchResources("north star");
+check(
+  `"north star" -> metrics content, not behavioral (${allDocs("north star").map((d) => d.title).join(", ")})`,
+  northStar.videos.some((d) => d.title === "How to Set a North Star Metric") &&
+    northStar.topics.some((d) => d.title === "Analytical and Execution") &&
+    !northStar.topics.some((d) => d.title === "Leadership and Drive"),
+);
+const sentence = searchResources("how to prepare for a google apm interview");
+check(`"how to prepare for a google apm interview" -> ${sentence.total} results`, sentence.total > 0);
+check(`"why product management" -> Leadership and Drive`, searchResources("why product management").topics.some((d) => d.title === "Leadership and Drive"));
+const pm = searchResources("pm");
+check(`"pm" -> ${pm.total} results (at most 12)`, pm.total > 0 && pm.total <= 12);
+check(`"pm interview" -> ${searchResources("pm interview").total} results (at most 12)`, searchResources("pm interview").total <= 12);
+const resumeTop = searchResources("resume").topHit?.title;
+check(
+  `"resume" top hit is the resume step or video (${resumeTop})`,
+  resumeTop === "Build a strong resume" || resumeTop === "How to Write a PM Resume",
+);
+check(`"resume" leads with Practice Interviews or Playbook (${searchResources("resume").order.join(", ")})`, searchResources("resume").order[0] !== "resources");
+const star = allDocs("star").map((d) => d.title);
+check(`"star" skips Cursor and Portfolio Factory`, !star.includes("Cursor") && !star.includes("Portfolio Factory"));
+check(`"star" -> Leadership and Drive`, star.includes("Leadership and Drive"));
+const behavorial = searchResources("behavorial");
+check(
+  `"behavorial" is still corrected (${behavorial.correctedQuery})`,
+  behavorial.correctedQuery === "behavioral" && behavorial.topics.some((d) => d.title === "Leadership and Drive"),
+);
+check(`"final" stays whole (stem = ${stem("final")})`, stem("final") === "final");
+check(`"notion" stays whole (stem = ${stem("notion")})`, stem("notion") === "notion");
+check(`"ab testing" -> How to A/B Test a Product`, allDocs("ab testing").some((d) => d.title === "How to A/B Test a Product"));
+check(`"chatgpt" -> Build with AI resources`, searchResources("chatgpt").resources.some((d) => d.title === "Cursor"));
+check(`"cold email" -> networking`, allDocs("cold email").some((d) => d.title === "Network and get referrals"));
+check(`"when to apply" -> Applications and deadlines`, allDocs("when to apply").some((d) => d.title === "Applications and deadlines"));
+check(`"stakeholder" -> Leadership and Drive`, searchResources("stakeholder").topics.some((d) => d.title === "Leadership and Drive"));
+check(`"breaking into pm" -> Breaking Into PM topic`, searchResources("breaking into pm").topics.some((d) => d.title === "Breaking Into PM"));
+for (const q of ["case interview", "metrics", "execution", "root cause"]) {
+  const titles = searchResources(q).resources.map((d) => d.title);
+  check(`"${q}" -> case books (${titles.join(", ")})`, titles.includes("Cracking the PM Interview") && titles.includes("Decode and Conquer"));
+}
+const shortVideos = searchResources("short videos").videos.map((d) => d.video.minutes);
+check(`"short videos" sorts by length (${shortVideos.join(", ")})`, shortVideos.every((m, i) => i === 0 || shortVideos[i - 1] <= m));
+const leakedAll = ["pm", "interview", "short videos", "why pm", "first round", "mock interview", "case", "google"].flatMap((q) =>
+  searchResources(q).videos.filter((d) => courseIds.has(d.video.youtubeId)).map((d) => d.title),
+);
+check(`no course videos in new query types${leakedAll.length ? `: ${leakedAll.join(", ")}` : ""}`, leakedAll.length === 0);
+
 // Helpers
 check(`editDistance(behavorial, behavioral) = 2`, editDistance("behavorial", "behavioral") === 2);
 check(`stem(metrics) = stem(metric)`, stem("metrics") === stem("metric"));
