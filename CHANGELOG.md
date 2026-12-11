@@ -2,6 +2,11 @@
 
 Notable changes to the BYU PMA website. Newest first.
 
+## 2026-12-11 (round 4)
+
+### Added
+- **A real timeline on the path pages.** Above the season cards, a horizontal line runs across the next 12 months from today. Month ticks sit below it, each stretch is a labeled bar above it, and "You are here" marks the start. Clicking a bar jumps to its card. On phones it scrolls sideways. Lives in `src/components/paths/Timeline.tsx`, with a new `short` label per phase in `src/lib/paths.ts`.
+
 ## 2026-12-11 (round 3)
 
 ### Changed
