@@ -547,10 +547,7 @@ const ResourcesPage = () => {
         <AnimatedSection animation="slide-up">
           <div className="w-full max-w-3xl mx-auto text-center mb-8 px-2 md:px-0">
             <h1 className="text-3xl md:text-4xl font-bold mb-4 break-words">
-              PM{" "}
-              <span className="text-gradient bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent break-words">
-                Content Library
-              </span>
+              Prep Library
             </h1>
             <p className="text-base text-muted-foreground mb-6">
               Everything you need to excel in your product management journey
