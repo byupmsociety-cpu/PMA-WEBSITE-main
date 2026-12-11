@@ -2,6 +2,12 @@
 
 Notable changes to the BYU PMA website. Newest first.
 
+## 2026-12-11 (round 3)
+
+### Changed
+- **Path pages are season cards, not a list.** Each stretch of the year is one card: months, a title, one sentence of focus (new `focus` field in `src/lib/paths.ts`) and up to three links. The card for right now is full width and navy, and the rest follow in order. The detailed task lists stay in the data and in `llms-full.txt`.
+- **The application windows table is gone.** In its place is one line on when big companies open, plus a button to APM List for exact dates.
+
 ## 2026-12-11 (round 2)
 
 ### Changed
