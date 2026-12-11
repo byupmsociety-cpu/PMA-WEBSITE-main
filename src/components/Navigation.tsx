@@ -4,6 +4,7 @@ import { LogOut, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { signOutAndReload } from '@/lib/signOut';
+import { SLACK_INVITE_URL } from '@/lib/links';
 
 const Navigation = () => {
   const location = useLocation();
@@ -43,7 +44,7 @@ const Navigation = () => {
     { name: 'Full-time', path: '/full-time' },
     { name: 'Prep Library', path: '/resources' },
     { name: 'Events', path: '/events' },
-    { name: 'Companies', path: '/companies' },
+    { name: 'Partners', path: '/companies' },
     { name: 'About', path: '/team' }
   ];
 
@@ -66,7 +67,7 @@ const Navigation = () => {
             </Link>
 
             <nav className="hidden md:block">
-              <ul className="flex space-x-8">
+              <ul className="flex space-x-5 lg:space-x-8">
                 {links.map((link) => (
                   <li key={link.path}>
                     {link.featured ? (
@@ -102,6 +103,14 @@ const Navigation = () => {
             </nav>
 
             <div className="flex items-center space-x-2">
+              <a
+                href={SLACK_INVITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center px-4 py-2 text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                Join the Slack
+              </a>
               {!authLoading && (
                 <div className="hidden md:flex items-center gap-2">
                   {showAdminLink && (
@@ -185,6 +194,15 @@ const Navigation = () => {
                   </li>
                 ))}
               </ul>
+              <a
+                href={SLACK_INVITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-4 flex items-center justify-center px-4 py-3 text-base font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                Join the Slack
+              </a>
             </nav>
             {!authLoading && user && (
               <div className="border-t border-border p-6 space-y-2">

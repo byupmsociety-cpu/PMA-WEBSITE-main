@@ -40,9 +40,9 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-semibold mb-4">Students</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/start" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Is PM for me?</Link></li>
-              <li><Link to="/internship" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Internship path</Link></li>
-              <li><Link to="/full-time" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Full-time path</Link></li>
+              <li><Link to="/start" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Learn about PM</Link></li>
+              <li><Link to="/internship" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Internship plan</Link></li>
+              <li><Link to="/full-time" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Full-time plan</Link></li>
               <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Prep Library</Link></li>
               <li><Link to="/events" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Events</Link></li>
             </ul>
@@ -50,7 +50,7 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-semibold mb-4">PMA</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/companies" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">For companies</Link></li>
+              <li><Link to="/companies" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Partner with PMA</Link></li>
               <li><Link to="/team" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Meet the team</Link></li>
               <li><Link to="/contact" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Contact</Link></li>
               <li><Link to="/auth" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Officer sign in</Link></li>
