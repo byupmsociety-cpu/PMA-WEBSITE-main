@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MONTH_NAMES, PATHS, SCHOOL_YEARS, currentPhase, type PathId, type PathPhase, type PathTask } from "@/lib/paths";
 import { SLACK_INVITE_URL } from "@/lib/links";
+import Timeline from "@/components/paths/Timeline";
 
 const monthRange = (p: PathPhase) => {
   const first = MONTH_NAMES[p.months[0] - 1];
@@ -87,14 +88,18 @@ const PathPage = ({ pathId }: { pathId: PathId }) => {
       {/* The year, one card per stretch, starting now */}
       <section className="pb-16 md:pb-24">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-          <h2 className="sr-only">Your year, starting now</h2>
+          <h2 className="text-sm font-semibold text-muted-foreground mb-6">Your next 12 months</h2>
+          <div className="mb-12 md:mb-14">
+            <Timeline path={path} today={new Date()} />
+          </div>
           <ol className={`grid gap-3 md:gap-4 sm:grid-cols-2 ${ordered.length - 1 >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {ordered.map((p, i) => {
               const isNow = i === 0;
               return (
                 <li
                   key={p.id}
-                  className={`flex flex-col p-6 md:p-7 border ${
+                  id={`phase-${p.id}`}
+                  className={`scroll-mt-28 flex flex-col p-6 md:p-7 border ${
                     isNow ? "bg-primary text-primary-foreground border-primary sm:col-span-full" : "bg-card border-border"
                   }`}
                 >

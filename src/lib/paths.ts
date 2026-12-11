@@ -19,6 +19,8 @@ export interface PathPhase {
   months: number[];
   when: string;
   title: string;
+  /** Two or three words for the timeline bar. */
+  short: string;
   /** One sentence: the whole point of this stretch. What the path pages show. */
   focus: string;
   why: string;
@@ -49,6 +51,7 @@ export const INTERNSHIP_PATH: StudentPath = {
       months: [1, 2, 3, 4],
       when: "Winter semester",
       title: "Build something real",
+      short: "Build something",
       focus: "Make one small thing people actually use. It becomes the story you tell in every interview.",
       why: "The PM paradox: you need experience to get experience. A small product with real users beats any certificate.",
       tasks: [
@@ -63,6 +66,7 @@ export const INTERNSHIP_PATH: StudentPath = {
       months: [5, 6],
       when: "Spring term",
       title: "Coffee chats, no ask",
+      short: "Coffee chats",
       focus: "Have coffee chats with BYU alumni PMs. Ask about their work, not for a referral.",
       why: "Referrals are the biggest lever. Referred candidates get interviews many times more often than cold applicants, and the relationship has to exist first.",
       tasks: [
@@ -76,6 +80,7 @@ export const INTERNSHIP_PATH: StudentPath = {
       months: [7],
       when: "July",
       title: "Watch for the early openers",
+      short: "Early openers",
       focus: "A few programs open in July. Set alerts and check back in with the people you met.",
       why: "A few programs open in July with short windows. Salesforce's APM internship was open for about two weeks.",
       tasks: [
@@ -89,6 +94,7 @@ export const INTERNSHIP_PATH: StudentPath = {
       months: [8, 9, 10],
       when: "August to October",
       title: "Apply within hours, not weeks",
+      short: "Apply",
       focus: "Peak season. Apply the day applications open, referral in hand, and practice interviews every week.",
       why: "This is peak season. Recruiters can fill a cohort from the first few hundred applications, so speed matters as much as polish.",
       tasks: [
@@ -103,6 +109,7 @@ export const INTERNSHIP_PATH: StudentPath = {
       months: [11, 12],
       when: "November and December",
       title: "Keep going. Most offers aren't from the first wave",
+      short: "Keep going",
       focus: "Startups and Utah companies hire now, and a second wave opens in January. Keep applying.",
       why: "Startups and Utah companies hire off-cycle, and a second wave opens in January. Students who stop in October leave offers on the table.",
       tasks: [
@@ -127,6 +134,7 @@ export const FULL_TIME_PATH: StudentPath = {
       months: [5, 6, 7, 8],
       when: "Summer before senior year",
       title: "Turn your internship into the offer",
+      short: "Convert your internship",
       focus: "Your internship is the interview. Ship something real and ask what a return offer takes.",
       why: "Many new grad programs now hire mostly or only from their own interns. Your internship is the interview.",
       tasks: [
@@ -141,6 +149,7 @@ export const FULL_TIME_PATH: StudentPath = {
       months: [9, 10, 11],
       when: "September to November",
       title: "APM program season",
+      short: "APM season",
       focus: "APM programs open with short windows. Apply on day one with referrals lined up.",
       why: "Rotational APM programs open in the fall with short windows. Google's was open about two weeks. They're very selective, so don't bet everything on one.",
       tasks: [
@@ -155,6 +164,7 @@ export const FULL_TIME_PATH: StudentPath = {
       months: [12, 1, 2, 3],
       when: "December to March",
       title: "The second wave",
+      short: "Second wave",
       focus: "A second round of new grad roles opens. Keep alerts on and have an AI prototype to talk about.",
       why: "A second round of new grad PM roles opens in winter, and some windows are only a week long.",
       tasks: [
@@ -168,6 +178,7 @@ export const FULL_TIME_PATH: StudentPath = {
       months: [4],
       when: "April through graduation",
       title: "Direct hires, Utah and startups",
+      short: "Direct hires",
       focus: "Utah companies and startups hire when a team needs someone. Ask the people you know who's hiring.",
       why: "Utah companies mostly hire junior PMs off-cycle, when a team needs someone. These jobs move through people, not portals.",
       tasks: [
