@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: 'When should I start recruiting for PM internships?',
-    a: 'Earlier than you think. Many summer internships open the fall before, and big-tech programs can open in late summer. Start networking and building projects as a freshman or sophomore so you have stories to tell when applications open.',
+    a: 'About a year before the internship. Most summer PM internships open August to October of the year before, a few open in July, and some close within two weeks. Start building projects and having coffee chats the winter and spring before. Our Internship path lays it out month by month.',
   },
   {
     q: 'How do I get experience before my first PM role?',
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: 'What are PM interviews like?',
-    a: 'Expect product sense ("design a product for…"), analytical and metrics questions, estimation, some technical questions, and behavioral questions about leadership and conflict. Practice out loud — our mock interview program pairs you with other members to do exactly that.',
+    a: 'Expect product sense ("design a product for…"), analytical and metrics questions, estimation, some technical questions, and behavioral questions about leadership and conflict. Practice out loud with a partner. The Practice Interviews section of our Prep Library has real mock interviews to watch first.',
   },
 ];
 

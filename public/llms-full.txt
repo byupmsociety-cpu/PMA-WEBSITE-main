@@ -1,0 +1,313 @@
+# BYU PMA: full site content
+
+Source: https://product.byu.edu. Generated 2026-12-11 from the site's content files.
+
+## Career paths
+
+### Land a PM internship (https://product.byu.edu/internship)
+
+Most PM internships open August to October for the following summer, and some close in under two weeks. Students who get them start about a year early.
+
+Who it's for: Freshmen through juniors. Your target is usually the summer after junior year.
+
+- **Freshman or sophomore:** You're early, which is the advantage. Try PM before you commit: come to a few PMA nights, build one small thing, and apply to underclassman programs like Microsoft Explore and Capital One's early internship (they open August to October). Then follow the timeline below a year ahead of everyone else.
+- **Junior:** This is the main internship year. Your summer internship applications open August to October, so the steps below are your year.
+- **Senior or grad student:** Internships are still open to many grad students and some seniors, but if you graduate within a year, the full-time path is probably your plan.
+
+#### Step 1, Winter semester: Build something real
+
+The PM paradox: you need experience to get experience. A small product with real users beats any certificate.
+
+- Ship a small product that solves a real problem for real people, even five of them (Build with AI: https://product.byu.edu/resources?q=build)
+- Do the PMA winter hackathon for a fast, real deliverable (Events: https://product.byu.edu/events)
+- Take the Strategy or OCI APM class if you can fit it in
+- Write up what you built: the problem, what you shipped, what changed (Portfolio Factory: https://product.byu.edu/resources?q=portfolio)
+
+#### Step 2, Spring term: Coffee chats, no ask
+
+Referrals are the biggest lever. Referred candidates get interviews many times more often than cold applicants, and the relationship has to exist first.
+
+- List 15 to 25 target companies, big tech and Utah both
+- Reach out to BYU alumni PMs at those companies and ask about their work, not for a referral (Coffee Chat Guide: https://product.byu.edu/resources?q=coffee%20chat)
+- Turn your resume into a PM resume: outcomes, cross-functional work, your project on top (Resume help: https://product.byu.edu/resources?q=resume)
+
+#### Step 3, July: Watch for the early openers
+
+A few programs open in July with short windows. Salesforce's APM internship was open for about two weeks.
+
+- Set alerts on APM List and the career pages of your targets (APM List: https://product.byu.edu/resources?q=apm%20list)
+- Follow up with your coffee chat contacts. Now it's natural to ask how referrals work there
+- Get your resume reviewed by a PM or a PMA officer (Book an officer: https://product.byu.edu/resources#talk-to-an-officer)
+
+#### Step 4, August to October: Apply within hours, not weeks
+
+This is peak season. Recruiters can fill a cohort from the first few hundred applications, so speed matters as much as polish.
+
+- Submit the day an application opens, with your referral already in
+- Come to the PMA career fair in October and meet the recruiters in person (Events: https://product.byu.edu/events)
+- Do a mock interview every week: product sense, metrics, behavioral (Practice interviews: https://product.byu.edu/resources#practice-interviews)
+- Learn the five case types and the STPAR story format (APM Playbook: https://product.byu.edu/resources#apm-playbook)
+
+#### Step 5, November and December: Keep going. Most offers aren't from the first wave
+
+Startups and Utah companies hire off-cycle, and a second wave opens in January. Students who stop in October leave offers on the table.
+
+- Apply to Utah companies and startups, where a warm intro matters most
+- Cold email founders at small startups with one specific observation about their product
+- Keep doing mocks. Interviewing is a muscle, not a script
+
+### Land a full-time PM job (https://product.byu.edu/full-time)
+
+The most common way into a new grad PM job is converting an internship. After that come the fall APM programs, a winter second wave, and direct hires at Utah companies and startups.
+
+Who it's for: Seniors and grad students, and anyone graduating in the next 12 months.
+
+#### Step 1, Summer before senior year: Turn your internship into the offer
+
+Many new grad programs now hire mostly or only from their own interns. Your internship is the interview.
+
+- Ask your manager early what a return offer takes and when it's decided
+- Ship one thing you can point to, with a metric
+- Meet PMs outside your team. They'll be your references and referrals
+- No PM internship? Product-adjacent internships (analyst, design, SWE, product marketing) count. Frame them through a PM lens (Resume help: https://product.byu.edu/resources?q=resume)
+
+#### Step 2, September to November: APM program season
+
+Rotational APM programs open in the fall with short windows. Google's was open about two weeks. They're very selective, so don't bet everything on one.
+
+- Track exact open dates and apply the same day (APM List: https://product.byu.edu/resources?q=apm%20list)
+- Line up referrals from the alumni you met last spring and summer (Coffee Chat Guide: https://product.byu.edu/resources?q=coffee%20chat)
+- Practice out loud with a partner every week (Practice interviews: https://product.byu.edu/resources#practice-interviews)
+- Holding a return offer? Ask for its deadline in writing before you interview elsewhere
+
+#### Step 3, December to March: The second wave
+
+A second round of new grad PM roles opens in winter, and some windows are only a week long.
+
+- Keep alerts on. Last cycle Atlassian, Visa, Instacart and Square all hired new grad PMs in this window
+- Expect take-homes and questions about how you use AI. Have a recent AI prototype ready to talk about
+- Come to PMA recruiting nights and company visits (Events: https://product.byu.edu/events)
+
+#### Step 4, April through graduation: Direct hires, Utah and startups
+
+Utah companies mostly hire junior PMs off-cycle, when a team needs someone. These jobs move through people, not portals.
+
+- Look at APM and junior PM roles at Utah companies like Podium and Backcountry
+- Consider proven side doors into PM: product specialist (Qualtrics), product analyst, product ops, TPM
+- Ask the alumni you know who's hiring. Most of these roles fill before they're posted widely
+
+### Application windows from the last cycle (verify on company sites)
+
+- Salesforce, APM intern: Jul 13 to 24, 2026 (New grad is for returning interns only)
+- Capital One, Product Development Program: Opens early July
+- Pinterest, PM apprentice: Early July, about 4 days
+- Meta, Rotational PM: Aug 18 to about Sep 1, 2025
+- Microsoft, Explore (underclassmen): Fall (For first- and second-year students)
+- Google, APM intern and new grad: Sep 22 to Oct 6, 2026
+- Duolingo, APM intern: Mid Sep to early Oct
+- Atlassian, New grad APM: Jan 17 to Mar 10
+- Visa, APM: Feb 17 to 23
+- Instacart, New grad APM: Mar 9 to 20
+
+## APM Playbook (from Nathan McCauley's "Breaking into Big Tech PM Roles")
+
+- <5%: Typical acceptance rate, often below 1 to 2%
+- $130K to $230K: Entry level comp across base, RSUs, and bonus
+- 10 to 30: People in a typical rotational APM cohort
+
+### Step 1: Gain relevant PM experience
+
+The PM paradox: you need PM experience to get PM experience. With AI, the bar for "I built something" has never been lower. Thinking like a PM is what actually matters.
+
+**Ways to break in**
+- Build your own product that solves a real need
+- Take the OCI or Strategy APM class
+- Do hackathons for a compressed timeline and a real deliverable
+- Network into smaller companies to get your first PM experience
+
+**What makes a strong PM project**
+- Solves a real problem for real users
+- Covers the full lifecycle: user interviews, prioritization, building and iterating on feedback, measuring outcomes
+- Clearly documents the process
+- Creates experiences you can use in interviews
+
+> Your process is the portfolio, not just the outcome.
+
+### Step 2: Build a strong resume
+
+Your resume gets you the interview. Interviewing gets you the job. Its only job is to convince a recruiter in 10 seconds that you think like a PM.
+
+**PM your previous experience**
+- Reframe every bullet through a PM lens, even in non PM roles
+- Highlight cross functional work with engineering, design, and data
+- Show ownership, execution metrics, and the decisions you drove
+
+**What else to include**
+- PM projects (this is why Step 1 matters)
+- PM skills: user research, roadmapping, prioritization
+- AI native prototyping skills, which signal you move fast and speak modern product
+
+> If you're not getting interviews, it's almost certainly your resume.
+
+### Step 3: Network and get referrals
+
+Referrals matter, and every company handles them differently. Some refer to the company instead of a role, some allow multiple referrals, some need it before the app opens, and some give a special application link. Network to learn the specifics for each target company.
+
+> Never lead with "can you refer me?" Earn the relationship first.
+
+### Step 4: Applications and deadlines
+
+Apply instantly, not eventually. Recruiters can fill a cohort from the first few hundred applications, so speed matters as much as quality.
+
+**How to find the exact open date**
+- Follow target companies on LinkedIn and X
+- Join Slack communities, where APM channels surface dates early
+- Check APMseason.com (acquired by Leland)
+- Watch company career pages, since some publish dates in advance
+- Sign up for talent and recruiting emails from company portals
+- Ask your network, another reason the spring coffee chat matters
+
+> Goal: submit within hours of the app opening, with a referral already in.
+
+### Step 5: Interview prep
+
+Expect behavioral and case rounds. Practice both out loud with a partner, not just in your head.
+
+> Interviewing is a muscle to train, not a script to memorize.
+
+### Networking: the two-touch method
+
+**Touch 1 (Spring or early summer)**
+- Reach out on LinkedIn
+- Coffee chat in the off season with no ask
+- Learn about their role and company
+- Get advice and share your goals
+
+**Touch 2 (Late summer or early fall)**
+- Follow up as recruiting season approaches
+- The relationship is already built
+- Now ask for a referral. It feels natural, not transactional
+
+### Who to network with
+- Best: Alumni who are current PMs at your target companies
+- Better: Non PM alumni at your target company
+- Good: Non alumni with a similar background in your desired role
+
+### Recruiting calendar
+- Jul: early
+- Aug: peak
+- Sep: peak
+- Oct: peak
+- Nov: late
+- Dec: late
+- Jan: late
+- Feb: late
+- Mar: late
+- Apr: late
+
+### Behavioral interview themes
+- Why PM, why this company: Your origin story and what draws you to product and to this company
+- Cross functional collaboration: Working with eng, design, and data; influencing without authority
+- Leadership and ownership: Driving a project; making a call with incomplete information
+- Ambiguity and failure: A time things went wrong and how you adapted
+- Data driven decisions: Using data to prioritize or change direction
+- Customer obsession: Advocating for the user; surfacing insights that shaped direction
+
+### Case interview types
+
+**Product Design**: e.g. Design a stove for blind people. / Design a product for travelers in an airport.. Framework: User → Problem → Solution → Tradeoff → Metrics
+
+**Product Improvement**: e.g. How would you improve Netflix?. Framework: Diagnosis → Prioritization → Proposal
+
+**Product Strategy**: e.g. You're a PM at Spotify. How would you increase revenue 5x in the next 5 years?. Framework: Market → Competition → Fit → Risks
+
+**Metrics and Execution**: e.g. DAU dropped 20%. What do you do? / How do you measure the success of IG Stories?. Framework: Structured diagnosis → What you tackle first
+
+**Estimation**: e.g. How many restaurants are in SF?. Framework: Assumptions → Segmentation → Math
+
+### Key takeaways
+- Never count yourself out: Acceptance rates are brutal, but never self eliminate.
+- There is no silver bullet: Go through all 5 steps, consistently.
+- Start early: Students who land APM roles work at it steadily instead of sprinting before deadlines.
+- Communicate your value: If you want the job, learn to clearly communicate your value.
+
+## Prep Library resources
+
+### PM Interview Prep
+
+What our officers used to land PM offers at Google and beyond
+
+- [Aced (formerly Exponent)](https://www.aced.io/questions?role=pm): The prep platform our officers used to land PM offers. Use it once you know the basics and want reps on real PM questions with peers.
+  - Filter the question bank to PM and answer out loud before reading the sample answers.
+  - The free plan includes 5 peer mock interviews a month at aced.io/practice. The 8 AM and 6 PM Pacific slots fit a Utah schedule.
+  - Read the company guide (Google, Meta, and others) the week before that interview.
+- [Cracking the PM Interview](https://www.crackingthepminterview.com): The standard introduction to PM recruiting by Gayle McDowell and Jackie Bavaro. Read it first, before you start mock interviews.
+  - Draft and rehearse your "tell me about yourself" pitch from the behavioral chapters early. It opens almost every interview.
+  - For estimation questions, state your assumptions, break the problem into parts, and do the math out loud.
+  - About $19 for the paperback on Amazon.
+- [Decode and Conquer](https://www.lewis-lin.com/decode-and-conquer/): Lewis Lin's tactical interview book. More hands on than Cracking the PM Interview and best for product design questions using the CIRCLES method.
+  - Study how the sample answers are structured instead of memorizing them.
+  - Get the 5th edition. It is a full rewrite of the older versions.
+  - Buy a copy sold by Amazon itself. Counterfeit copies from third party sellers are common.
+- [Sixth Sense](https://sixth-sense.app/today): Daily three-minute reps on real product decisions to build product taste, the instinct Product Sense rounds test.
+  - Commit to a call and write down why. You get one take a day, and the take you file is final.
+  - When you have more time, open the weekly deep rep.
+  - Missed a few days? Catch up in the Archive.
+- [PMF Labs](https://www.pmflabs.ai): AI mock interviewer for real PM interview questions with scored feedback. PMA partner: members get 90 free minutes and 75% off. (partner discount available after free sign-in)
+  - Use it for extra reps between live peer mocks.
+  - Create your account with your BYU email so the member code works.
+- [Leland+](https://start.joinleland.com/campus-race): Recruiting content and one on one coaching from working PMs. PMA partner: members get a $50 coaching credit. (partner discount available after free sign-in)
+  - Save the credit for a mock interview or resume review right before your final rounds.
+  - Pick a coach who has worked at the company you are interviewing with.
+
+### APM Job Postings
+
+Track when APM programs and PM internships open so you apply on day one
+
+- [APM List](https://apmlist.com): Free table of APM programs and PM internships for the 2027 cycle, updated weekly by Aced, with open and closed status and interview guides.
+  - Turn on the free email alert for when full time APM roles open. It does not cover internships.
+  - Most APM and PM internship windows open August through October, and some close within two weeks.
+- [APM Season](https://www.apmseason.com): Board of APM, PM internship, and rotational roles with salary and visa sponsorship info.
+  - Check the "Last Updated" date first. It had not been updated since January 2026 when we checked.
+  - The free weekly digest is enough. Skip the paid alerts unless updates resume.
+- [Simplify Internship List](https://github.com/SimplifyJobs/Summer2027-Internships): Free GitHub list of internships updated daily, with a Product Management section and direct apply links.
+  - Jump to the Product Management section and click Watch on the repo to get notified of new roles.
+  - Looking for full time? The companion New Grad Positions repo has its own PM section.
+- [Jobright](https://jobright.ai): AI job matcher that surfaces PM roles you qualify for and tailors your resume to each posting.
+  - Set your target role to Product Manager and entry level so matches stay relevant.
+  - Run the resume tailoring before you apply, then edit the output in your own voice.
+
+### Community & Networking
+
+Slack communities and coffee chats that lead to referrals
+
+- [Coffee Chat Guide](): The two touch strategy for turning coffee chats into referrals: build the relationship in spring, ask for the referral in late summer.
+  - Target BYU alumni who are PMs at your target companies first, then non PM alumni there, then non alumni in the role you want.
+  - Spring or early summer: reach out on LinkedIn and ask for 20 minutes to learn about their role. No ask, just build the relationship.
+  - Come with questions about their team, their path to PM, and how their company handles referrals and application dates.
+  - Late summer or early fall: follow up as recruiting opens and ask for a referral. Many companies need it before the application opens.
+  - Send a thank you within 24 hours of every chat. Never lead with "can you refer me?"
+- [Product Haven Slack](https://join.slack.com/t/producthaven/shared_invite/zt-4cp9d3zhg-SCCk6WPCUuznCKPWWu19lQ): The PM recruiting Slack our officers used while landing offers: community mock interviews, peer practice, and recruiting intel like when APM applications open.
+  - Introduce yourself and name the APM programs you are targeting so people can share what they know.
+  - Look for mock interview partners there and trade sessions weekly during recruiting season.
+- [Product School Slack](https://productschool.com/slack-community): Free PM Slack with over 100,000 members, open to students. Best for job postings and resume feedback.
+  - Turn on notifications for #08_job-portal only and mute everything else.
+  - Post an anonymized resume in #07_resume-review before fall APM deadlines.
+
+### Build with AI
+
+Ship a side project to show recruiters you can build
+
+- [Cursor](https://cursor.com/students): AI code editor, free for a year for students. Use it to build a real side project you can demo in interviews.
+  - Claim the free student year with your BYU email.
+  - Start small: ship one working feature end to end before adding more.
+- [Lovable](https://lovable.dev): Build a working web app by chatting with AI, no coding required. The fastest way to prototype a product idea.
+  - Write a one paragraph product spec first, then paste it in as your first prompt.
+  - Share the live link on your resume or LinkedIn so recruiters can try it.
+- [Claude Code](https://www.claude.com/product/claude-code): Anthropic's AI coding agent that works in your terminal. Use it when your project outgrows no code tools.
+  - Describe what you want built in plain language and review each change before accepting it.
+  - Pair it with Cursor: plan in Claude Code, polish in the editor.
+- [Portfolio Factory](https://iscareers.byu.edu/portfolio-factory): BYU IS Careers' guide to building a portfolio website. Once you've shipped a project, give it a home recruiters can click through.
+  - Start with the Quick Start and get a simple site live before polishing it.
+  - For each project, show the problem, what you built, and the result. That's the PM story recruiters look for.
+  - Put the link on your resume and LinkedIn.

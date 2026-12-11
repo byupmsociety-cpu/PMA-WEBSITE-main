@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LogIn, LogOut, Shield } from 'lucide-react';
+import { LogOut, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { signOutAndReload } from '@/lib/signOut';
@@ -39,13 +39,12 @@ const Navigation = () => {
   };
 
   const links: { name: string; path: string; featured?: boolean }[] = [
-    { name: 'Home', path: '/' },
+    { name: 'Internship', path: '/internship' },
+    { name: 'Full-time', path: '/full-time' },
+    { name: 'Prep Library', path: '/resources' },
     { name: 'Events', path: '/events' },
-    { name: 'Resources', path: '/resources' },
-    { name: 'For Students', path: '/students' },
-    { name: 'For Companies', path: '/companies' },
-    { name: 'Team', path: '/team' },
-    { name: 'Contact', path: '/contact' }
+    { name: 'Companies', path: '/companies' },
+    { name: 'About', path: '/team' }
   ];
 
   return (
@@ -122,15 +121,7 @@ const Navigation = () => {
                       <LogOut className="h-4 w-4" />
                       Sign out
                     </button>
-                  ) : (
-                    <Link
-                      to="/auth"
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 text-sm font-semibold rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-                    >
-                      <LogIn className="h-4 w-4" />
-                      Member login
-                    </Link>
-                  )}
+                  ) : null}
                 </div>
               )}
               <button
@@ -195,7 +186,7 @@ const Navigation = () => {
                 ))}
               </ul>
             </nav>
-            {!authLoading && (
+            {!authLoading && user && (
               <div className="border-t border-border p-6 space-y-2">
                 {showAdminLink && (
                   <Link
@@ -215,16 +206,7 @@ const Navigation = () => {
                     <LogOut className="h-4 w-4" />
                     Sign out
                   </button>
-                ) : (
-                  <Link
-                    to="/auth"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-base font-semibold rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-                  >
-                    <LogIn className="h-4 w-4" />
-                    Member login
-                  </Link>
-                )}
+                ) : null}
               </div>
             )}
           </div>

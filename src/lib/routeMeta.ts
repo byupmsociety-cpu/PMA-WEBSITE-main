@@ -6,7 +6,7 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
   "/": {
     title: "BYU Product Management Association",
     description:
-      "Empowering the next generation of product leaders through hands-on experience, industry connections, and community at Brigham Young University.",
+      "A free, month-by-month plan for BYU students to land a product management internship or full-time PM job, plus events and partnerships with companies.",
   },
   "/team": {
     title: "Team | BYU PMA",
@@ -39,7 +39,7 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description: "Upcoming events, workshops, and meetings from the BYU Product Management Association.",
   },
   "/resources": {
-    title: "Resources | BYU PMA",
+    title: "Prep Library | BYU PMA",
     description: "Product management resources, guides, and tools from BYU PMA.",
   },
   "/contact": {
@@ -50,13 +50,21 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     title: "Submit Case Work | BYU PMA",
     description: "Submit your team's work from the BYU PMA Case Interview: Build the Fix with AI.",
   },
-  "/students": {
-    title: "For Students | BYU PMA",
-    description: "What product management is, which majors and classes lead there, and answers to common student questions.",
+  "/start": {
+    title: "Is PM for Me? | BYU PMA",
+    description: "What product management is, how to try it before you commit, which majors lead there, and answers to common student questions.",
+  },
+  "/internship": {
+    title: "Land a PM Internship | BYU PMA",
+    description: "When PM internship applications open, what to do each month, and how BYU students land product management internships.",
+  },
+  "/full-time": {
+    title: "Land a Full-time PM Job | BYU PMA",
+    description: "Return offers, APM program windows, the winter second wave, and Utah direct hires: a month-by-month plan for new grad PM jobs.",
   },
   "/companies": {
     title: "For Companies | BYU PMA",
-    description: "Partner with BYU PMA: sponsor an AI Foundry project, offer PM internships, join the career fair, host a speaker, or host PMA on-site.",
+    description: "Work with BYU's product management students: recruit at the career fair, speak, host a visit, bring a real problem, share a role, or sponsor PMA.",
   },
   "/game": {
     title: "Game | BYU PMA",

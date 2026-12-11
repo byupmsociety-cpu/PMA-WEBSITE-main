@@ -10,16 +10,16 @@ const publicDir = path.join(__dirname, "..", "public");
 
 const routes = [
   "/",
-  "/team",
-  "/hackathon",
-  "/hackathon/share",
-  "/hackathon/faq",
-  "/events",
+  "/start",
+  "/internship",
+  "/full-time",
   "/resources",
-  "/contact",
-  "/students",
+  "/events",
   "/companies",
-  "/game",
+  "/team",
+  "/contact",
+  "/hackathon",
+  "/hackathon/faq",
 ];
 
 const lastmod = new Date().toISOString().split("T")[0];
