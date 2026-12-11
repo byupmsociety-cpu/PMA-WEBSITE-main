@@ -1,4 +1,4 @@
-import { CalendarDays, Linkedin, Mail, Phone, Users } from "lucide-react";
+import { CalendarDays, Linkedin, Mail, Users } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ const getInitials = (name: string) =>
 const PresidencyConnect = () => {
   return (
     <AnimatedSection animation="fade-in">
-      <div className="max-w-6xl mx-auto mb-12">
+      <div id="talk-to-an-officer" className="max-w-6xl mx-auto mb-12 scroll-mt-24">
         <div className="flex items-center gap-2 mb-4">
           <Users className="w-4 h-4 text-primary" />
           <h2 className="text-lg font-bold">Connect with a Presidency Member</h2>
@@ -62,13 +62,6 @@ const PresidencyConnect = () => {
                     <Button asChild variant="outline" size="icon">
                       <a href={`mailto:${member.email}`} aria-label={`Email ${member.name}`} title={member.email}>
                         <Mail className="w-4 h-4" />
-                      </a>
-                    </Button>
-                  )}
-                  {member.phone && (
-                    <Button asChild variant="outline" size="icon">
-                      <a href={`tel:${member.phone}`} aria-label={`Call ${member.name}`} title={member.phone}>
-                        <Phone className="w-4 h-4" />
                       </a>
                     </Button>
                   )}

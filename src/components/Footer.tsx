@@ -8,7 +8,7 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold text-gradient mb-4">BYU PMA</h3>
             <p className="text-muted-foreground text-sm">
-              Empowering the next generation of product managers at Brigham Young University.
+              Helping BYU students find out if product management is for them, then land the internship or job.
             </p>
             <p className="text-muted-foreground text-sm mt-2">
               A student association of the{' '}
@@ -38,21 +38,22 @@ const Footer = () => {
             </div>
           </div>
           <div>
-            <h4 className="text-foreground font-semibold mb-4">Quick Links</h4>
+            <h4 className="text-foreground font-semibold mb-4">Students</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Home</Link></li>
-              <li><Link to="/team" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Meet the Team</Link></li>
+              <li><Link to="/start" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Is PM for me?</Link></li>
+              <li><Link to="/internship" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Internship path</Link></li>
+              <li><Link to="/full-time" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Full-time path</Link></li>
+              <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Prep Library</Link></li>
               <li><Link to="/events" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Events</Link></li>
-              <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Resources</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="text-foreground font-semibold mb-4">Resources</h4>
+            <h4 className="text-foreground font-semibold mb-4">PMA</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">PM Case Prep</Link></li>
-              <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Resume Guides</Link></li>
-              <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Interview Prep</Link></li>
-              <li><Link to="/resources" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Figma Templates</Link></li>
+              <li><Link to="/companies" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">For companies</Link></li>
+              <li><Link to="/team" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Meet the team</Link></li>
+              <li><Link to="/contact" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Contact</Link></li>
+              <li><Link to="/auth" className="text-muted-foreground hover:text-primary dark:hover:text-white transition-colors">Officer sign in</Link></li>
             </ul>
           </div>
           <div>

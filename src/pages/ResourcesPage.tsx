@@ -8,15 +8,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Badge } from "@/components/ui/badge";
 import { useSearchParams } from "react-router-dom";
-import { useAuth } from "@/contexts/AuthContext";
 import PaidResourceModal from "@/components/PaidResourceModal";
-import PremiumResourceModal from "@/components/PremiumResourceModal";
 import PresidencyConnect from "@/components/PresidencyConnect";
 import ApmPlaybook from "@/components/resources/ApmPlaybook";
 import PracticeInterviews from "@/components/resources/PracticeInterviews";
 import ResourcesFeedback from "@/components/resources/ResourcesFeedback";
 import SearchResults from "@/components/resources/SearchResults";
-import MemberPerksCallout, { MemberPerksStrip } from "@/components/resources/MemberPerksCallout";
 import { RESOURCE_CATEGORIES, type ResourceIcon } from "@/lib/resources";
 import { searchResources } from "@/lib/search";
 
@@ -351,10 +348,9 @@ const ResourcesPage = () => {
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") ?? "");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [focusedResource, setFocusedResource] = useState<string | null>(null);
-  const { user, profile, isBlocked, loading: authLoading } = useAuth();
-  const isPmaMember = !!profile?.is_pma_member && !isBlocked;
+  // PMA has no paid membership anymore, so nothing in the library is locked.
+  const isPmaMember = true;
   const [selectedPaidResource, setSelectedPaidResource] = useState<{ title: string; url: string } | null>(null);
-  const [selectedPremiumResource, setSelectedPremiumResource] = useState<{ title: string; url: string } | null>(null);
   // Lifted so search results can open a Practice Interviews tab or a Playbook step.
   const [practiceTopic, setPracticeTopic] = useState<string | undefined>(undefined);
   const [playbookStep, setPlaybookStep] = useState<string | undefined>(undefined);
@@ -402,8 +398,11 @@ const ResourcesPage = () => {
     return () => cancelAnimationFrame(handle);
   }, [pendingFocus]);
 
+  // Path pages deep link to #apm-playbook and #practice-interviews.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const hash = window.location.hash.slice(1);
+    if (hash) setPendingFocus(hash);
+    else window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
@@ -431,12 +430,6 @@ const ResourcesPage = () => {
       return;
     }
 
-    if (resource.isPremium && !isPmaMember) {
-      e?.preventDefault();
-      setSelectedPremiumResource({ title: resource.title, url: resource.url });
-      return;
-    }
-
     await supabase.from("resource_clicks").insert({
       resource_title: resource.title,
       category_id: categoryId,
@@ -446,8 +439,6 @@ const ResourcesPage = () => {
   const openResource = (resource: Resource, category: Category) => {
     if (resource.isPaid) {
       setSelectedPaidResource({ title: resource.title, url: resource.url });
-    } else if (resource.isPremium && !isPmaMember) {
-      setSelectedPremiumResource({ title: resource.title, url: resource.url });
     } else if (isInAppGuide(resource)) {
       setSearchQuery("");
       setFocusedResource(resource.title);
@@ -550,28 +541,13 @@ const ResourcesPage = () => {
 
   const selectedCategoryData = selectedCategory ? CATEGORIES.find((c) => c.id === selectedCategory) : null;
 
-  if (authLoading) {
-    return (
-      <div className="min-h-screen pt-24 pb-20 bg-background text-foreground">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen pt-16 md:pt-24 pb-12 md:pb-20 bg-background text-foreground overflow-x-hidden">
       <div className="container max-w-6xl mx-auto px-4 md:px-6 max-w-full">
         <AnimatedSection animation="slide-up">
           <div className="w-full max-w-3xl mx-auto text-center mb-8 px-2 md:px-0">
             <h1 className="text-3xl md:text-4xl font-bold mb-4 break-words">
-              PM{" "}
-              <span className="text-gradient bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent break-words">
-                Content Library
-              </span>
+              Prep Library
             </h1>
             <p className="text-base text-muted-foreground mb-6">
               Everything you need to excel in your product management journey
@@ -609,8 +585,6 @@ const ResourcesPage = () => {
             )}
           </div>
         </AnimatedSection>
-
-        {!isPmaMember && <MemberPerksStrip isLoggedIn={!!user} />}
 
         <p className="sr-only" role="status" aria-live="polite">
           {liveMessage}
@@ -677,8 +651,7 @@ const ResourcesPage = () => {
           <PracticeInterviews activeTopic={practiceTopic} onTopicChange={setPracticeTopic} />
         )}
 
-        {/* Presidency contact details and booking stay a member perk. */}
-        {!selectedCategory && !isSearching && (isPmaMember ? <PresidencyConnect /> : <MemberPerksCallout isLoggedIn={!!user} />)}
+        {!selectedCategory && !isSearching && <PresidencyConnect />}
 
         {/* Most Useful Resources Carousel */}
         {!selectedCategory && !isSearching && FEATURED_RESOURCES.length > 0 && (
@@ -818,19 +791,8 @@ const ResourcesPage = () => {
         onClose={() => setSelectedPaidResource(null)}
         resourceTitle={selectedPaidResource?.title || ""}
         resourceUrl={selectedPaidResource?.url || ""}
-        isAuthenticated={!!user}
-        isPmaMember={isPmaMember}
       />
 
-      {/* Premium Resource Modal */}
-      <PremiumResourceModal
-        isOpen={!!selectedPremiumResource}
-        onClose={() => setSelectedPremiumResource(null)}
-        resourceTitle={selectedPremiumResource?.title || ""}
-        resourceUrl={selectedPremiumResource?.url || ""}
-        isAuthenticated={!!user}
-        isPmaMember={isPmaMember}
-      />
     </div>
   );
 };

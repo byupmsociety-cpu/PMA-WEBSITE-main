@@ -1,0 +1,21 @@
+# BYU Product Management Association (PMA)
+
+> BYU PMA is a free, public student association at the BYU Marriott School of Business. It helps students figure out whether product management is right for them, then land PM internships and full-time jobs. It also connects companies with BYU's product talent.
+
+Full plain-text content for agents: https://product.byu.edu/llms-full.txt
+
+## Pages
+
+- [Home](https://product.byu.edu): Start here. Pick a path: internship, full-time job, or company partner.
+- [Is PM for me?](https://product.byu.edu/start): What product managers do, pay, majors that lead to PM, and how to try it.
+- [Internship path](https://product.byu.edu/internship): Month-by-month and year-by-year plan for landing a PM internship.
+- [Full-time path](https://product.byu.edu/full-time): Plan for landing an APM or new-grad PM job, including converting an internship.
+- [Prep Library](https://product.byu.edu/resources): The 5-step APM playbook, practice interviews, and curated prep resources.
+- [Events](https://product.byu.edu/events): Upcoming BYU PMA events (synced from Luma).
+- [For companies](https://product.byu.edu/companies): Ways to partner: recruit, speak, sponsor a project, host a visit, post a job.
+- [Team](https://product.byu.edu/team): The BYU PMA presidency.
+
+## Contact
+
+- Email: pm-assoc@byu.edu
+- Events calendar: https://luma.com/byu-pma

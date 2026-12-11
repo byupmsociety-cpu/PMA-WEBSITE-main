@@ -13,7 +13,8 @@ import ResourcesPage from "./pages/ResourcesPage";
 import EventsPage from "./pages/EventsPage";
 import ContactPage from "./pages/ContactPage";
 import SubmitPage from "./pages/SubmitPage";
-import StudentsPage from "./pages/StudentsPage";
+import StartPage from "./pages/StartPage";
+import PathPage from "./pages/PathPage";
 import CompaniesPage from "./pages/CompaniesPage";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
@@ -30,7 +31,6 @@ import AdminResourcesPage from "./pages/AdminResourcesPage";
 import BlockedPage from "./pages/BlockedPage";
 import AdminAccessPage from "./pages/AdminAccessPage";
 import AdminJobsPage from "./pages/AdminJobsPage";
-import RoadmapPage from "./pages/RoadmapPage";
 import AdminResumesPage from "./pages/AdminResumesPage";
 import AdminInterviewsPage from "./pages/AdminInterviewsPage";
 import AdminFeedbackPage from "./pages/AdminFeedbackPage";
@@ -62,12 +62,15 @@ const App = () => (
                 <Route path="/hackathon/faq" element={<HackathonFAQPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/submit" element={<SubmitPage />} />
-                <Route path="/students" element={<StudentsPage />} />
+                <Route path="/start" element={<StartPage />} />
+                <Route path="/internship" element={<PathPage key="internship" pathId="internship" />} />
+                <Route path="/full-time" element={<PathPage key="full-time" pathId="full-time" />} />
+                <Route path="/students" element={<Navigate to="/start" replace />} />
                 <Route path="/companies" element={<CompaniesPage />} />
-                <Route path="/discover" element={<Navigate to="/students" replace />} />
+                <Route path="/discover" element={<Navigate to="/start" replace />} />
                 <Route path="/auth" element={<AuthPage />} />
                 <Route path="/blocked" element={<BlockedPage />} />
-                <Route path="/roadmap" element={<RoadmapPage />} />
+                <Route path="/roadmap" element={<Navigate to="/internship" replace />} />
                 <Route path="/meeting" element={<MeetingPresentationPage />} />
                 <Route path="/events/ask" element={<AskPage />} />
                 <Route path="/events/case-interview" element={<CaseInterviewPage />} />

@@ -2,6 +2,18 @@
 
 Notable changes to the BYU PMA website. Newest first.
 
+## 2026-12-11
+
+### Changed
+- **Redesign around what students and companies came to do.** The homepage now opens with three doors: "I want a PM internship", "I want a full-time PM job" and "I'm not sure PM is for me", each showing what to do this month. A short band explains that PM recruiting runs on a calendar, followed by where PMA students have landed, the club year (career fair, hackathon, company visits) and a company call to action.
+- **New path pages, `/internship` and `/full-time`.** A month-by-month plan built on Nathan McCauley's 5-step APM playbook and the recruiting research in `agents/RESEARCH.md`: what to do right now (it reads the current month), the whole school year as a timeline with "you are here", every phase linked to the Prep Library, and last cycle's application windows (Salesforce, Capital One, Meta, Google and others). The internship page asks for the student's year and gives year-specific advice. Content lives in `src/lib/paths.ts`.
+- **`/start` ("Is PM for me?")** replaces For Students: what PM is, three ways to try it this month, majors and classes, and the FAQ (two answers updated). `/students`, `/discover` and `/roadmap` redirect.
+- **PMA is free and open to everyone.** Paid membership is gone: no dues links, no "Members get more" card or strip, no member lock on partner perks. PMF Labs and Leland+ codes show to everyone (they were already in the public JavaScript). Presidency booking links on `/resources` are public, now under `#talk-to-an-officer`. The Resources page no longer waits for sign-in to load, and it honors `#apm-playbook`, `#practice-interviews` and `#talk-to-an-officer` links.
+- **`/companies` rebuilt.** Six ways to work with PMA, each with timing (career fair, speak, company visit, bring a real problem, share a role, sponsor), recent company events, where students work, and a "Get in touch" form that writes a pre-filled email to pm-assoc@byu.edu. The unpaid for-credit internship is no longer pitched up front.
+- **Navigation simplified** to Internship, Full-time, Prep Library, Events, Companies and About. "Member login" left the header; officers sign in from the footer. The footer is grouped by Students and PMA.
+- **Agent-readable site.** `public/llms.txt` and `public/llms-full.txt` (built by `scripts/build-llms.mjs` on every `npm run build`) give AI agents the site map and the full text of the paths, playbook and resources.
+- **Orchestrator agent setup.** `agents/` holds the charter for the PMA orchestrator agent (`ORCHESTRATOR.md`), role briefs, research, a feature audit, a decisions log and a backlog. `docs/context.md` points to it and drops the old Justin-specific workflow.
+
 ## 2026-12-09
 
 ### Changed
