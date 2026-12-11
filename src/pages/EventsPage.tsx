@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, MessageSquare } from 'lucide-react';
 import AnimatedSection from '@/components/AnimatedSection';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -154,7 +152,7 @@ const EventsPage = () => {
           <AnimatedSection animation="slide-up">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Upcoming <span className="text-gradient">Events</span>
+                Upcoming Events
               </h1>
               <p className="text-lg text-muted-foreground">
                 Join us for workshops, speakers, and networking opportunities.
@@ -191,7 +189,7 @@ const EventsPage = () => {
           <AnimatedSection animation="slide-up">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Upcoming <span className="text-gradient">Events</span>
+                Upcoming Events
               </h1>
               <div className="bg-red-500/20 border border-red-500/30 rounded-lg p-6">
                 <p className="text-red-300">
@@ -217,29 +215,11 @@ const EventsPage = () => {
         <AnimatedSection animation="slide-up">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Upcoming <span className="text-gradient">Events</span>
+              Upcoming Events
             </h1>
             <p className="text-lg text-muted-foreground">
               Join us for workshops, speakers, and networking opportunities.
             </p>
-            <Button asChild size="lg" className="mt-8 bg-gradient-to-r from-primary to-secondary !text-white hover:opacity-90 drop-shadow-md">
-              <Link to="/events/ask">
-                <span className="relative flex h-2 w-2 mr-1">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75 animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-                </span>
-                Live event: Ask a question
-                <MessageSquare className="w-4 h-4 ml-1" />
-              </Link>
-            </Button>
-            <div className="mt-3">
-              <Button asChild size="lg" variant="outline" className="h-auto min-h-11 whitespace-normal py-2">
-                <Link to="/events/case-interview">
-                  Tonight's case: Build the Fix with AI
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </Link>
-              </Button>
-            </div>
           </div>
         </AnimatedSection>
 

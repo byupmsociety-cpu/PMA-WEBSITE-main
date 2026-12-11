@@ -2,6 +2,15 @@
 
 Notable changes to the BYU PMA website. Newest first.
 
+## 2026-12-11 (round 2)
+
+### Changed
+- **Homepage simplified.** Three doors: "I want a PM internship or job", "I want to learn more about PM" and "I want to partner with PMA". The Luma calendar of upcoming events sits beside them with Join the Slack and Follow the calendar. The recruiting-year band, club-year cards and company band are gone; the placement logos stay.
+- **Path pages use a plain calendar.** The shaded month rail is replaced by the next 12 months starting today, one row per phase ("December 2026: Keep going", "Jan to Apr 2027: Build something real"), with the current row highlighted. An Internship / Full-time switch sits at the top. Less copy throughout.
+- **Join the Slack** button in the header and mobile menu (`src/lib/links.ts` holds the Slack, Luma and contact links).
+- **Nav says Partners** instead of Companies; `/partners` redirects to `/companies`. "Is PM for me?" is now "Learn about PM".
+- **Removed the finished live events from /events:** the "Ask a question" Slido page (`/events/ask` now redirects to `/events`) and the Nov 11 "Tonight's case" button.
+
 ## 2026-12-11
 
 ### Changed

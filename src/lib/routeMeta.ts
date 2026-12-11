@@ -25,10 +25,6 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     title: "Hackathon FAQ | BYU PMA",
     description: "Frequently asked questions about the BYU × Utah PMA AI Product Hackathon.",
   },
-  "/events/ask": {
-    title: "Ask a Question | BYU PMA",
-    description: "Submit a question for the live BYU PMA Q&A.",
-  },
   "/events/case-interview": {
     title: "Case Interview: Build the Fix with AI | BYU PMA",
     description:
@@ -51,7 +47,7 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description: "Submit your team's work from the BYU PMA Case Interview: Build the Fix with AI.",
   },
   "/start": {
-    title: "Is PM for Me? | BYU PMA",
+    title: "Learn About PM | BYU PMA",
     description: "What product management is, how to try it before you commit, which majors lead there, and answers to common student questions.",
   },
   "/internship": {
@@ -63,7 +59,7 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description: "Return offers, APM program windows, the winter second wave, and Utah direct hires: a month-by-month plan for new grad PM jobs.",
   },
   "/companies": {
-    title: "For Companies | BYU PMA",
+    title: "Partners | BYU PMA",
     description: "Work with BYU's product management students: recruit at the career fair, speak, host a visit, bring a real problem, share a role, or sponsor PMA.",
   },
   "/game": {

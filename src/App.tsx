@@ -37,7 +37,6 @@ import AdminFeedbackPage from "./pages/AdminFeedbackPage";
 import AppLayout from "./components/layout/AppLayout";
 import PublicLayout from "./components/layout/PublicLayout";
 import MeetingPresentationPage from "./pages/MeetingPresentationPage";
-import AskPage from "./pages/AskPage";
 import CaseInterviewPage from "./pages/CaseInterviewPage";
 
 const queryClient = new QueryClient();
@@ -67,12 +66,13 @@ const App = () => (
                 <Route path="/full-time" element={<PathPage key="full-time" pathId="full-time" />} />
                 <Route path="/students" element={<Navigate to="/start" replace />} />
                 <Route path="/companies" element={<CompaniesPage />} />
+                <Route path="/partners" element={<Navigate to="/companies" replace />} />
                 <Route path="/discover" element={<Navigate to="/start" replace />} />
                 <Route path="/auth" element={<AuthPage />} />
                 <Route path="/blocked" element={<BlockedPage />} />
                 <Route path="/roadmap" element={<Navigate to="/internship" replace />} />
                 <Route path="/meeting" element={<MeetingPresentationPage />} />
-                <Route path="/events/ask" element={<AskPage />} />
+                <Route path="/events/ask" element={<Navigate to="/events" replace />} />
                 <Route path="/events/case-interview" element={<CaseInterviewPage />} />
                 <Route path="/case-competition" element={<Navigate to="/events/case-interview" replace />} />
                 <Route path="/events" element={<EventsPage />} />

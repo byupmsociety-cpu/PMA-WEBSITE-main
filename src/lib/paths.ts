@@ -236,3 +236,37 @@ export const MONTH_NAMES_LONG = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
+
+export interface CalendarRow {
+  /** e.g. "December 2026" or "Jan to Apr 2027" */
+  label: string;
+  phase: PathPhase;
+  isNow: boolean;
+}
+
+/**
+ * The next 12 months starting with `month` (1 to 12) in `year`, grouped into runs of
+ * consecutive months that share a phase. This is the simple calendar on the path pages.
+ */
+export const nextTwelveMonths = (path: StudentPath, month: number, year: number): CalendarRow[] => {
+  const rows: { phase: PathPhase; start: [number, number]; end: [number, number] }[] = [];
+  for (let i = 0; i < 12; i++) {
+    const m = ((month - 1 + i) % 12) + 1;
+    const y = year + Math.floor((month - 1 + i) / 12);
+    const phase = path.phases.find((p) => p.months.includes(m)) ?? currentPhase(path, m);
+    const last = rows[rows.length - 1];
+    if (last && last.phase.id === phase.id) last.end = [m, y];
+    else rows.push({ phase, start: [m, y], end: [m, y] });
+  }
+  return rows.map((r, i) => {
+    const [sm, sy] = r.start;
+    const [em, ey] = r.end;
+    const label =
+      sm === em && sy === ey
+        ? `${MONTH_NAMES_LONG[sm - 1]} ${sy}`
+        : sy === ey
+          ? `${MONTH_NAMES[sm - 1]} to ${MONTH_NAMES[em - 1]} ${ey}`
+          : `${MONTH_NAMES[sm - 1]} ${sy} to ${MONTH_NAMES[em - 1]} ${ey}`;
+    return { label, phase: r.phase, isNow: i === 0 };
+  });
+};

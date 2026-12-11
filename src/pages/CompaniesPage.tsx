@@ -91,7 +91,7 @@ const CompaniesPage = () => {
     <div className="bg-background text-foreground">
       <section className="pt-28 md:pt-40 pb-14 md:pb-20 border-b border-border">
         <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-          <p className="text-sm md:text-base font-semibold text-secondary">For companies</p>
+          <p className="text-sm md:text-base font-semibold text-secondary">Partners</p>
           <h1 className="mt-3 text-5xl md:text-7xl font-extrabold leading-[1.0] tracking-tight max-w-4xl">
             Meet BYU's product students.
           </h1>
